@@ -1,0 +1,9 @@
+{
+  "name": "knip-ok",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "devDependencies": {
+    "knip": "*"
+  }
+}
