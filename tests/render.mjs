@@ -33,13 +33,13 @@ function gitStatus(cwd) {
 }
 
 /**
- * 作ったリポジトリの共有の設定を、npm に出した版でなく、このリポジトリの作業中の中身に向ける。
+ * 作ったリポジトリの共有の設定を、npm に出した版でなく、このリポジトリの作業中の中身に向ける。npm に出したときと同じく、共有の設定の依存も入る。
  * @param {string} dir
  */
 function usePackageUnderTest(dir) {
   const file = join(dir, "package.json");
   const pkg = JSON.parse(readFileSync(file, "utf8"));
-  pkg.devDependencies[PACKAGE] = `link:${root}`;
+  pkg.devDependencies[PACKAGE] = `file:${root}`;
   writeFileSync(file, `${JSON.stringify(pkg, undefined, 2)}\n`);
 }
 
