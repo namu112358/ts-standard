@@ -1,0 +1,3 @@
+# 共有のワークフロー fallow-mutation.yml を、このリポジトリの CI で流すための小さなプロジェクト。
+# 親のワークスペースと分けるため、ここにも置く。
+minimumReleaseAge: 4320
