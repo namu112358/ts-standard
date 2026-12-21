@@ -259,6 +259,7 @@ dependency-cruiser の終了コードは使いません。終了コードは違�
 | `retry: 0` | 落ちたテストを流し直して通すと、不安定なテストが隠れる |
 | `passWithNoTests: false` | テストを 1 つも見つけられないときに、通さない |
 | `restoreMocks`・`unstubEnvs`・`unstubGlobals` | 差し替えた関数・環境変数・グローバルを、テストごとに元へ戻す。前のテストの差し替えに頼るテストを作らせない |
+| `coverage.reporter`（`text-summary`・`lcov`・`json`） | 試験の網羅を測るとき（`vitest run --coverage`）に、SonarQube Cloud が読む `lcov.info` と、Fallow が読む `coverage-final.json` を書く |
 
 `vitest.config.mjs`:
 
@@ -276,7 +277,7 @@ export default mergeConfig(
 );
 ```
 
-対象のファイルや、ブラウザの環境などは、使う側で足します。
+対象のファイルや、ブラウザの環境などは、使う側で足します。網羅を測る仕組みも、使う側で入れます。`@vitest/coverage-v8` か `@vitest/coverage-istanbul` です。
 
 ## 画面のテスト（Playwright）
 
@@ -355,7 +356,7 @@ Fallow は、使われないコード・循環・複雑さ・重複をまとめ�
 ```
 
 - CI では、土台の commit を取れるように、checkout の `fetch-depth` を 0 にします。
-- 試験の網羅の結果（`coverage-final.json`）が無いと、CRAP（複雑さと網羅から出す危うさの値）は推定になります。
+- 試験の網羅の結果（`coverage-final.json`）が無いと、CRAP（複雑さと網羅から出す危うさの値）は推定になります。Vitest の共通の設定で網羅を測ると、`coverage/coverage-final.json` ができます。`fallow audit --coverage coverage/coverage-final.json` で渡します。
 
 ## 構文の検査（ast-grep）
 

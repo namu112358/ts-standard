@@ -1,4 +1,6 @@
 import { spawnSync } from "node:child_process";
+import { existsSync, rmSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const dir = fileURLToPath(new URL("./", import.meta.url));
@@ -29,5 +31,23 @@ for (const { file, pass } of cases) {
     `${got === pass ? "ok " : "NG "} ${file}: ${got ? "通る" : "落ちる"}（期待 ${pass ? "通る" : "落ちる"}）`,
   );
 }
+
+const coverage = join(dir, "coverage");
+rmSync(coverage, { recursive: true, force: true });
+spawnSync(
+  "npx",
+  ["vitest", "run", "--config", "vitest.config.mjs", "--coverage", "fixtures/ok-isolated.test.mjs"],
+  {
+    cwd: dir,
+    encoding: "utf8",
+    env: { ...process.env, CI: "" },
+  },
+);
+for (const file of ["coverage-final.json", "lcov.info"]) {
+  const got = existsSync(join(coverage, file));
+  if (!got) bad++;
+  console.log(`${got ? "ok " : "NG "} coverage/${file}: ${got ? "ある" : "無い"}（期待 ある）`);
+}
+rmSync(coverage, { recursive: true, force: true });
 
 process.exit(bad ? 1 : 0);
