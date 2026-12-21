@@ -249,6 +249,7 @@ dependency-cruiser の終了コードは使いません。終了コードは違�
 | `retry: 0` | 落ちたテストを流し直して通すと、不安定なテストが隠れる |
 | `passWithNoTests: false` | テストを 1 つも見つけられないときに、通さない |
 | `restoreMocks`・`unstubEnvs`・`unstubGlobals` | 差し替えた関数・環境変数・グローバルを、テストごとに元へ戻す。前のテストの差し替えに頼るテストを作らせない |
+| `coverage.reporter`（`text-summary`・`lcov`・`json`） | 試験の網羅を測るとき（`vitest run --coverage`）に、SonarQube Cloud が読む `lcov.info` と、Fallow が読む `coverage-final.json` を書く |
 
 `vitest.config.mjs`:
 
@@ -266,7 +267,7 @@ export default mergeConfig(
 );
 ```
 
-対象のファイルや、ブラウザの環境などは、使う側で足します。
+対象のファイルや、ブラウザの環境などは、使う側で足します。網羅を測る仕組みも、使う側で入れます。`@vitest/coverage-v8` か `@vitest/coverage-istanbul` です。
 
 ## 画面のテスト（Playwright）
 

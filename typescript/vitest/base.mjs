@@ -7,5 +7,9 @@ export default {
     restoreMocks: true,
     unstubEnvs: true,
     unstubGlobals: true,
+    coverage: {
+      reporter: ["text-summary", "lcov", "json"],
+      reportsDirectory: "coverage",
+    },
   },
 };
