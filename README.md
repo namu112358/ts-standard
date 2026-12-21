@@ -506,6 +506,7 @@ GitHub Actions の reusable workflow も、このリポジトリに置きます�
 | --- | --- | --- |
 | `fallow-security.yml` | PR ごと | PR が持ち込んだ、危うい書き方の候補 |
 | `fallow-mutation.yml` | 週に 1 回 | 落とさない。テストが見逃す変更を報告する |
+| `fallow-similar-code.yml` | 週に 1 回 | 落とさない。意味の似た関数の組を報告する |
 
 ### 危うい書き方の候補（Fallow の security）
 
@@ -549,6 +550,28 @@ jobs:
 
 - Fallow と Vitest を、開発の依存に入れておきます。
 - 新しい変異を流し始めるのは、既定で 40 分までです。変えるときは `with: time-budget:` で渡します。残りは次の回に回らず、結果で `pending` になります。
+
+### 意味の似た関数の組（Fallow の similar-code）
+
+Fallow の `similar-code` は、書き方が違っても意味の似た関数の組を探します。字面の重複を見る jscpd では見つかりません。
+
+- 手元で動く固定のモデルを使います。コードを外へ送りません。
+- モデルは、初回に Hugging Face から取ります。同じ Fallow の版のあいだは、キャッシュから使います。
+- 候補であって、まとめてよいとは限りません。人が読んで決めるので、落としません。
+- 結果は、ジョブのまとめと成果物 `fallow-similar-code-report`（JSON）に残します。
+
+```yaml
+on:
+  schedule:
+    - cron: "0 18 * * 0"
+  workflow_dispatch:
+
+jobs:
+  fallow-similar-code:
+    uses: namu112358/ts-standard/.github/workflows/fallow-similar-code.yml@v1.2.0
+```
+
+- Fallow と、同じ版の `fallow-similar-code` を、開発の依存に入れておきます。版がずれると動きません。Dependabot の更新は、2 つを同じ組にまとめます。
 
 ## 版
 
