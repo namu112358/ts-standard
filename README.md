@@ -210,6 +210,7 @@ Markdown は整形しません。文書の検査は、このパッケージで�
 | Knip | 一覧を持てないので、違反を直してから入れる |
 | Fallow | 一覧は要らない。`fallow audit --base` が、土台の commit との差だけを数える |
 | ast-grep | 一覧を持てないので、違反を直してから入れる |
+| Squawk | 流し終えたマイグレーションは直せないので、新しいファイルだけを検査する |
 | Supabase Lint | 一覧を持てないので、違反を直してから入れる |
 | Splinter | 一覧を持てないので、違反を直してから入れる |
 
@@ -420,6 +421,30 @@ pnpm は、`@ast-grep/cli` の導入時のスクリプトを既定で止めま�
 | ディレクトリ | 使う場面 |
 | --- | --- |
 | `supabase/` | Supabase の DB を持つリポジトリ |
+
+### マイグレーションの検査（Squawk）
+
+道具は `pnpm add --save-dev --save-exact squawk-cli` で入れます。
+
+マイグレーションの SQL を流す前に、本番の表を長く止める書き方を止めます。ロックを取る前に待ち時間の上限を決めていない、`concurrently` の無い索引の作成、などです。
+
+| 設定 | 理由 |
+| --- | --- |
+| ルールは既定のまま、1 つも外さない | 「閾値の決め方」のとおり、標準の厳しいほうにする |
+| `assume_in_transaction = true` | Supabase の CLI は、マイグレーションのファイルを transaction で包んで流す。包まれた中では使えない書き方（`create index concurrently` など）も止める |
+
+- Squawk の設定ファイルには、別の設定を読み込む仕組みがありません。`--config` で場所を渡します。
+- Postgres の版は、リポジトリの `supabase/config.toml` の `[db]` の `major_version` に合わせて、`--pg-version` で渡します。
+
+```json
+{
+  "lint:sql": "squawk --config node_modules/@namu112358/ts-standard/supabase/squawk/squawk.toml --pg-version 17 supabase/migrations/*.sql"
+}
+```
+
+- 流し終えたマイグレーションは、書き換えられません。今あるリポジトリでは、PR で足したファイルだけを渡します。
+- Supabase の CLI が transaction で包むことは、Supabase の文書にあります。
+  - [Partial migrations and schema inconsistencies from embedded transactions](https://supabase.com/kb/troubleshooting/partial-migrations-and-schema-inconsistencies-from-embedded-transactions)
 
 ### 関数の検査（Supabase Lint）
 
