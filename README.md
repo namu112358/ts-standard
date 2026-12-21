@@ -148,6 +148,15 @@ Oxfmt が自分で見つける設定ファイルは `.oxfmtrc.json` だけなの
 | `noUncheckedIndexedAccess` | 配列や表を添え字で読んだ値は、無いことがある。無い場合を書かせる |
 | `verbatimModuleSyntax` | 型だけの import を `import type` と書かせ、実行のときに残る import を見た目どおりにする |
 | `isolatedModules` | ファイルごとに変換する道具（バンドラなど）で動かないコードを止める |
+| `exactOptionalPropertyTypes` | 省ける欄に `undefined` を入れることと、欄が無いことを分ける |
+| `noImplicitOverride` | 親のクラスのメソッドを上書きするときに `override` を書かせる。親の名前が変わったときに気づける |
+| `noImplicitReturns` | 値を返す関数で、返さずに終わる道を止める |
+| `noFallthroughCasesInSwitch` | `switch` で、次の `case` へ黙って流れる書き方を止める |
+| `noPropertyAccessFromIndexSignature` | 有るか分からない欄は、`obj["key"]` の形で読ませる |
+| `noUnusedLocals`・`noUnusedParameters` | 使っていない変数・引数を止める |
+| `allowUnreachableCode`・`allowUnusedLabels` を `false` | 届かないコードと、使っていないラベルを止める |
+
+設定は、広く使われる `@tsconfig/strictest`（2.0）にそろえています。`esModuleInterop` は、厳しさにかかわらないので入れていません。
 
 ### 型の網羅（type-coverage）
 
