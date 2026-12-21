@@ -1,6 +1,6 @@
 {
   "name": "@namu112358/ts-standard",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "TypeScript のリポジトリで使う、検査の道具の共有設定",
   "license": "MIT",
   "repository": {
