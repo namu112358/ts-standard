@@ -1,0 +1,6 @@
+{
+  "config": {
+    "extends": "./node_modules/textlint-rule-preset-check-presets/document/markdownlint.json",
+  },
+  "ignores": ["node_modules"],
+}
