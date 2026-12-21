@@ -313,6 +313,7 @@ dependency-cruiser の終了コードは使いません。終了コードは違�
 | `passWithNoTests: false` | テストを 1 つも見つけられないときに、通さない |
 | `restoreMocks`・`unstubEnvs`・`unstubGlobals` | 差し替えた関数・環境変数・グローバルを、テストごとに元へ戻す。前のテストの差し替えに頼るテストを作らせない |
 | `coverage.reporter`（`text-summary`・`lcov`・`json`） | 試験の網羅を測るとき（`vitest run --coverage`）に、SonarQube Cloud が読む `lcov.info` と、Fallow が読む `coverage-final.json` を書く |
+| `coverage.thresholds`（行・関数・分岐・文のそれぞれ 80%） | 試験の網羅が下限に届かないときに落とす。値は SonarQube の既定の品質基準（Sonar way）の網羅の下限 |
 
 `vitest.config.mjs`:
 
@@ -329,6 +330,8 @@ export default mergeConfig(
   }),
 );
 ```
+
+網羅の下限は、網羅を測るとき（`--coverage`）だけ効きます。SonarQube は新しいコードだけで 80% を見ますが、Vitest はすべてのコードで見ます。今あるコードの網羅が足りないリポジトリは、網羅を上げてから、CI で `--coverage` を流します。
 
 対象のファイルや、ブラウザの環境などは、使う側で足します。網羅を測る仕組みも、使う側で入れます。`@vitest/coverage-v8` か `@vitest/coverage-istanbul` です。
 
