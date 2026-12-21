@@ -213,6 +213,7 @@ Markdown は整形しません。文書の検査は、このパッケージで�
 | Squawk | 流し終えたマイグレーションは直せないので、新しいファイルだけを検査する |
 | Supabase Lint | 一覧を持てないので、違反を直してから入れる |
 | Splinter | 一覧を持てないので、違反を直してから入れる |
+| publint | 一覧を持てないので、指摘を直してから入れる |
 | React Doctor | `check-react-doctor --json --json-out react-doctor-baseline.json` で一覧を作り、`--baseline react-doctor-baseline.json` で渡す |
 
 - 一覧のファイルは commit し、`CODEOWNERS` で持ち主の承認を要るようにします。
@@ -427,6 +428,7 @@ pnpm は、`@ast-grep/cli` の導入時のスクリプトを既定で止めま�
 | --- | --- |
 | `supabase/` | Supabase の DB を持つリポジトリ |
 | `react/` | React の画面を持つリポジトリ |
+| `library/` | npm に公開するパッケージ |
 
 ### マイグレーションの検査（Squawk）
 
@@ -535,6 +537,32 @@ export { default } from "@namu112358/ts-standard/react/doctor.config.mjs";
 
 - 移植した React と jsx-a11y のルールも含みます。Oxlint の `react.json` と同じ所を、2 回出すことがあります。
 - 設定のファイルを読めないと、React Doctor は既定の設定のまま流れます。出力の `Failed to load doctor.config` を見落とさないようにします。
+
+### 公開するパッケージの検査（publint）
+
+道具は `pnpm add --save-dev --save-exact publint` で入れます。
+
+publint は、公開するパッケージの `package.json` と、実際に入るファイルを照らします。次のような所を見つけます。
+
+- `exports` の指すファイルが無い、または公開のファイルに入らない
+- ファイルの形式（ESM と CommonJS）が、拡張子や `type` と合わない
+- `type` や `license` のような、書いたほうがよい欄を欠く
+
+`check-publint` のコマンドが、パッケージを詰めて（pack）から検査します。
+
+| 指定 | 理由 |
+| --- | --- |
+| 警告を誤りとして扱う（`strict`） | 「閾値の決め方」のとおり、厳しいほうにする |
+| 提案（suggestion）も含め、1 つでも出たら落とす | publint の CLI は、提案では落ちない。提案も、直せば利用者の環境で困らない |
+
+```json
+{
+  "lint:package": "check-publint"
+}
+```
+
+- 引数でパッケージのディレクトリを渡せます。既定は今のディレクトリです。
+- このリポジトリ自身も、`pnpm run check` で検査します。
 
 ## 共有のワークフロー
 

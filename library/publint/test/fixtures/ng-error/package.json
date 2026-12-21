@@ -1,0 +1,12 @@
+{
+  "name": "fixture-ng-error",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "index.js"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./missing.js"
+  }
+}
