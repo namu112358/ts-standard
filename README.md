@@ -415,6 +415,7 @@ Fallow は、使われないコード・循環・複雑さ・重複をまとめ�
 }
 ```
 
+- pnpm 12 は、`fallow` がエージェント向けのスキルを入れることに、承認を求めます。決めておかないと、導入のたびに承認待ちと出ます。`pnpm approve fallow`（入れる）か `pnpm approve '!fallow'`（入れない）で、`pnpm-workspace.yaml` の `permissions` に書きます。
 - CI では、土台の commit を取れるように、checkout の `fetch-depth` を 0 にします。
 - 試験の網羅の結果（`coverage-final.json`）が無いと、CRAP（複雑さと網羅から出す危うさの値）は推定になります。網羅の結果は、`fallow audit --coverage coverage/coverage-final.json` で渡します。
 
