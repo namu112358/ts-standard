@@ -49,6 +49,8 @@ npm に `@namu112358/ts-standard` の名前で出しています。
 | jscpd の設定 | `jscpd.json` | コードの重複 |
 | Vitest の設定 | `vitest/base.mjs` | テストの動かし方 |
 | Playwright の設定 | `playwright/base.mjs` | 画面のテストの動かし方 |
+| Knip の設定 | `knip/base.mjs` | 使っていないファイル・export・依存 |
+| Fallow の設定 | `fallow.json` | 変更が持ち込んだ負債（使われないコード・複雑さ・重複） |
 | ast-grep のルール | `ast-grep/rules/` | Oxlint が見ない書き方（その場の無効化・テストを外すオプション） |
 
 ## 使い方
@@ -185,6 +187,8 @@ Markdown は整形しません。文書の検査は、このパッケージで�
 | Oxlint | `oxlint --suppress-all` で `oxlint-suppressions.json` を作る |
 | dependency-cruiser | `depcruise --config .dependency-cruiser.mjs -T baseline -f .dependency-cruiser-known-violations.json <対象>` で一覧を作る。`check-depcruise` は、この一覧があれば、載った違反を数えない |
 | tsc・jscpd | 一覧を持てないので、違反を直してから入れる |
+| Knip | 一覧を持てないので、違反を直してから入れる |
+| Fallow | 一覧は要らない。`fallow audit --base` が、土台の commit との差だけを数える |
 | ast-grep | 一覧を持てないので、違反を直してから入れる |
 
 - 一覧のファイルは commit し、`CODEOWNERS` で持ち主の承認を要るようにします。
@@ -293,6 +297,65 @@ export default defineConfig({
 ```
 
 Playwright には設定を混ぜる関数が無いので、広げて足します。テストの置き場・ブラウザ・起動するサーバーは、使う側で決めます。
+
+## 未使用（Knip）
+
+道具は `pnpm add --save-dev --save-exact knip` で入れます。
+
+使っていないファイル・export・依存を止めます。消す経路が無いと、コードは増え続けるからです。
+
+| 設定 | 理由 |
+| --- | --- |
+| `treatConfigHintsAsErrors: true` | 設定に残った要らない指定（もう無いファイルの除外など）も止める。設定が実態とずれたまま残らないようにする |
+
+`knip.config.js` は、次のように書きます。`package.json` の `type` が `module` のときの例です。
+
+```js
+import base from "@namu112358/ts-standard/typescript/knip/base.mjs";
+
+export default {
+  ...base,
+  ignoreDependencies: ["@swc/core"],
+};
+```
+
+- dependency-cruiser が使う `@swc/core` は、どこからも import されません。Knip が使われていないと言うので、使う側で `ignoreDependencies` に足します。
+- 設定のファイルの名前は `knip.config.js` か `knip.config.ts` にします。Knip は `knip.config.mjs` を設定のファイルと見なしません。
+- 入口（`entry`）は、Knip が `package.json` とフレームワークの設定から見つけます。見つからない入口だけを足します。
+
+```json
+{
+  "lint:unused": "knip"
+}
+```
+
+## 負債（Fallow）
+
+道具は `pnpm add --save-dev --save-exact fallow` で入れます。
+
+Fallow は、使われないコード・循環・複雑さ・重複をまとめて測ります。PR では `fallow audit` で、変更が持ち込んだものだけを止めます。今ある負債で、PR を止めないためです。
+
+| 設定 | 理由 |
+| --- | --- |
+| `health` の上限（複雑さ 10・関数 50 行・ファイル 300 行） | Oxlint の上限と同じ数にする。道具ごとに上限が違うと、片方だけが落ちる |
+| `audit.gate: "new-only"` | 変更が持ち込んだ指摘だけで落とす |
+
+`.fallowrc.json`:
+
+```json
+{
+  "extends": "npm:@namu112358/ts-standard/typescript/fallow.json"
+}
+```
+
+```json
+{
+  "lint:debt": "fallow audit --base origin/main"
+}
+```
+
+- CI では、土台の commit を取れるように、checkout の `fetch-depth` を 0 にします。
+- 試験の網羅の結果（`coverage-final.json`）が無いと、CRAP（複雑さと網羅から出す危うさの値）は推定になります。網羅の結果は、`fallow audit --coverage coverage/coverage-final.json` で渡します。
 
 ## 構文の検査（ast-grep）
 
