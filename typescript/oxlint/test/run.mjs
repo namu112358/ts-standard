@@ -31,4 +31,11 @@ const blank = "ng-size-blank-lines.ts";
 const got = count(blank, "../../base.json", "(max-lines-per-function)");
 bad += expect(`${blank} 空行も数える max-lines-per-function`, got, 1);
 
+const params = "ng-params.ts";
+bad += expect(
+  `${params} 引数 4 つだけ max-params`,
+  count(params, "../../base.json", "(max-params)"),
+  1,
+);
+
 process.exit(bad ? 1 : 0);
