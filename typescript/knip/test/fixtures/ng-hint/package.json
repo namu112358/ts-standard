@@ -1,0 +1,9 @@
+{
+  "name": "knip-ng-hint",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "devDependencies": {
+    "knip": "*"
+  }
+}

@@ -2,3 +2,7 @@
 minimumReleaseAge: 4320
 minimumReleaseAgeExclude:
   - "@namu112358/check-presets"
+# pnpm は依存の導入時のスクリプトを既定で止める。
+# @ast-grep/cli のスクリプトは、環境ごとの依存の本体を bin の場所に写すだけ。止めると、起動のたびに本体を探し、警告を出す。
+allowBuilds:
+  "@ast-grep/cli": true

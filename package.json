@@ -22,14 +22,16 @@
     "./typescript/dependency-cruiser/base.mjs": "./typescript/dependency-cruiser/base.mjs",
     "./typescript/jscpd.json": "./typescript/jscpd.json",
     "./typescript/vitest/base.mjs": "./typescript/vitest/base.mjs",
-    "./typescript/playwright/base.mjs": "./typescript/playwright/base.mjs"
+    "./typescript/playwright/base.mjs": "./typescript/playwright/base.mjs",
+    "./typescript/knip/base.mjs": "./typescript/knip/base.mjs",
+    "./typescript/fallow.json": "./typescript/fallow.json"
   },
   "publishConfig": {
     "access": "public",
     "provenance": true
   },
   "scripts": {
-    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs",
+    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && node typescript/knip/test/run.mjs && node typescript/fallow/test/run.mjs && ast-grep test --skip-snapshot-tests",
     "lint": "oxlint",
     "lint:docs": "textlint README.md",
     "lint:md": "markdownlint-cli2 README.md",
@@ -38,8 +40,11 @@
     "check": "pnpm test && pnpm run lint && pnpm run format:check && pnpm run lint:docs && pnpm run lint:md"
   },
   "devDependencies": {
+    "@ast-grep/cli": "0.51.4",
     "@playwright/test": "1.65.2",
     "@vitest/coverage-v8": "5.1.2",
+    "fallow": "3.59.0",
+    "knip": "6.56.2",
     "markdownlint-cli2": "0.24.2",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
@@ -49,9 +54,12 @@
     "vitest": "5.1.2"
   },
   "peerDependencies": {
+    "@ast-grep/cli": ">=0.40",
     "@playwright/test": ">=1.50",
     "dependency-cruiser": ">=18",
+    "fallow": ">=3",
     "jscpd": ">=5",
+    "knip": ">=6",
     "oxlint": ">=1.96.0",
     "oxlint-tsgolint": ">=7",
     "vitest": ">=4"
@@ -73,6 +81,15 @@
       "optional": true
     },
     "@playwright/test": {
+      "optional": true
+    },
+    "knip": {
+      "optional": true
+    },
+    "fallow": {
+      "optional": true
+    },
+    "@ast-grep/cli": {
       "optional": true
     }
   },

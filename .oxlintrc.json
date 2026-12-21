@@ -7,9 +7,5 @@
     "respectEslintDisableDirectives": false,
     "denyWarnings": true
   },
-  "ignorePatterns": [
-    "typescript/oxlint/test/fixtures/**",
-    "typescript/vitest/test/fixtures/**",
-    "typescript/playwright/test/fixtures/**"
-  ]
+  "ignorePatterns": ["typescript/*/test/fixtures/**"]
 }
