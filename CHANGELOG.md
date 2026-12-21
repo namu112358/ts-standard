@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.4.0](https://github.com/namu112358/ts-standard/compare/v1.3.0...v1.4.0) (2026-12-21)
+
+
+### 機能
+
+* Fallow の mutation の共有ワークフローを、このリポジトリの CI で流して確かめる ([#38](https://github.com/namu112358/ts-standard/issues/38)) ([5c3ef9c](https://github.com/namu112358/ts-standard/commit/5c3ef9c50252eeb9048598f3b0cd5548e8abbff2))
+* strict-boolean-expressions を typescript-eslint の既定の厳しさにする ([#32](https://github.com/namu112358/ts-standard/issues/32)) ([f5277c5](https://github.com/namu112358/ts-standard/commit/f5277c57f9bb4503283b3a61d3117bc33cabf86f))
+* 動く Node の下限を engines で 22 以降と示す ([#39](https://github.com/namu112358/ts-standard/issues/39)) ([fcfab8b](https://github.com/namu112358/ts-standard/commit/fcfab8b1a34527abb4070000fea4af62dcc4f464))
+
+
+### バグの直し
+
+* Supabase の CLI のキャッシュをパッケージに入れない ([#34](https://github.com/namu112358/ts-standard/issues/34)) ([e106c08](https://github.com/namu112358/ts-standard/commit/e106c0845b01bbb4d37c6ce86409a51f58b70f47))
+
 ## [1.3.0](https://github.com/namu112358/ts-standard/compare/v1.2.0...v1.3.0) (2026-12-21)
 
 

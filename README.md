@@ -13,7 +13,7 @@ npm に `@namu112358/ts-standard` の名前で出しています。
 ```json
 {
   "devDependencies": {
-    "@namu112358/ts-standard": "1.3.0"
+    "@namu112358/ts-standard": "1.4.0"
   }
 }
 ```
@@ -644,7 +644,7 @@ Fallow の `security` は、XSS・SQL の注入・コマンドの注入などに
 ```yaml
 jobs:
   fallow-security:
-    uses: namu112358/ts-standard/.github/workflows/fallow-security.yml@v1.3.0 # x-release-please-version
+    uses: namu112358/ts-standard/.github/workflows/fallow-security.yml@v1.4.0 # x-release-please-version
 ```
 
 - PR のときだけ流れます。ほかの契機では、ジョブを飛ばします。
@@ -666,7 +666,7 @@ on:
 
 jobs:
   fallow-mutation:
-    uses: namu112358/ts-standard/.github/workflows/fallow-mutation.yml@v1.3.0 # x-release-please-version
+    uses: namu112358/ts-standard/.github/workflows/fallow-mutation.yml@v1.4.0 # x-release-please-version
 ```
 
 - Fallow と Vitest を、開発の依存に入れておきます。
@@ -690,7 +690,7 @@ on:
 
 jobs:
   fallow-similar-code:
-    uses: namu112358/ts-standard/.github/workflows/fallow-similar-code.yml@v1.3.0 # x-release-please-version
+    uses: namu112358/ts-standard/.github/workflows/fallow-similar-code.yml@v1.4.0 # x-release-please-version
 ```
 
 - Fallow と、同じ版の `fallow-similar-code` を、開発の依存に入れておきます。版がずれると動きません。Dependabot の更新は、2 つを同じ組にまとめます。
