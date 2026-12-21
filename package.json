@@ -1,0 +1,79 @@
+{
+  "name": "@namu112358/ts-standard",
+  "version": "0.0.0",
+  "description": "TypeScript のリポジトリで使う、検査の道具の共有設定",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/namu112358/ts-standard.git"
+  },
+  "bin": {
+    "check-depcruise": "./typescript/dependency-cruiser/check.mjs"
+  },
+  "files": [
+    "typescript/",
+    "!typescript/**/test/"
+  ],
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    "./typescript/tsconfig.json": "./typescript/tsconfig.json",
+    "./typescript/oxfmt.json": "./typescript/oxfmt.json",
+    "./typescript/dependency-cruiser/base.mjs": "./typescript/dependency-cruiser/base.mjs",
+    "./typescript/jscpd.json": "./typescript/jscpd.json",
+    "./typescript/vitest/base.mjs": "./typescript/vitest/base.mjs",
+    "./typescript/playwright/base.mjs": "./typescript/playwright/base.mjs"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs",
+    "lint": "oxlint",
+    "lint:docs": "textlint README.md",
+    "lint:md": "markdownlint-cli2 README.md",
+    "format": "oxfmt -c oxfmt.config.mjs",
+    "format:check": "oxfmt -c oxfmt.config.mjs --check",
+    "check": "pnpm test && pnpm run lint && pnpm run format:check && pnpm run lint:docs && pnpm run lint:md"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "markdownlint-cli2": "0.24.2",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "textlint": "16.1.4",
+    "textlint-rule-preset-check-presets": "npm:@namu112358/check-presets@1.4.0",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.50",
+    "dependency-cruiser": ">=18",
+    "jscpd": ">=5",
+    "oxlint": ">=1.96.0",
+    "oxlint-tsgolint": ">=7",
+    "vitest": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "oxlint": {
+      "optional": true
+    },
+    "oxlint-tsgolint": {
+      "optional": true
+    },
+    "dependency-cruiser": {
+      "optional": true
+    },
+    "jscpd": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    },
+    "@playwright/test": {
+      "optional": true
+    }
+  },
+  "packageManager": "pnpm@12.23.0"
+}

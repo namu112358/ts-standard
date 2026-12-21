@@ -1,0 +1,25 @@
+# 依存の更新の PR を、週に 1 回まとめて出す。
+# - GitHub Actions: アクションを SHA で固定しているので、更新はここに任せる。
+# - npm: package.json と pnpm-lock.yaml。
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+    # 外のアクションは、公開から 3 日（既定）待ってから上げる。
+    cooldown:
+      default-days: 3
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ["*"]
+    # 外の依存は、公開から 3 日（既定）待ってから上げる。
+    cooldown:
+      default-days: 3

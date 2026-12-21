@@ -1,0 +1,4 @@
+{
+  "jsPlugins": ["../plugin/index.mjs"],
+  "rules": { "check-presets/no-comments": "error" }
+}

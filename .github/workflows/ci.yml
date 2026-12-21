@@ -1,0 +1,118 @@
+# PR と main で、ルールと道具のテスト・このリポジトリ自身の検査を流す。main では版の PR を作り、版を出したら npm に出す。
+# マージの条件にするのは、最後のまとめのジョブ（ci）だけ。
+name: CI
+
+on:
+  pull_request:
+    # 題を直したときにも、題の検査を流し直すため
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # このリポジトリは公開のリポジトリなので、private な共通のワークフローを呼べない。手順をここに書く。
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run check
+      # 道具は版で固定する。Go のモジュールは checksum DB が確かめる
+      - name: actionlint（ワークフローの構文と式）
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -color
+      - name: gitleaks（秘密の値の書き込み）
+        run: go run github.com/zricethezav/gitleaks/v8@v8.30.1 dir . --no-banner --redact
+
+  pr-title:
+    name: pr-title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    steps:
+      - name: PR の題が Conventional Commits の形かを確かめる
+        uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  ci:
+    name: ci
+    # needs が落ちてもこのジョブを動かし、skipped でなく失敗を返すため
+    if: always()
+    needs: [check, pr-title]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: すべてのジョブが成功したかを確かめる
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "結果: $RESULTS"
+          for r in $RESULTS; do
+            if [ "$r" != "success" ] && [ "$r" != "skipped" ]; then
+              echo "::error::成功でないジョブがある: $r"
+              exit 1
+            fi
+          done
+
+  # 版は release-please が決める。main への push のたびに、前の版からの PR の題（Conventional Commits）から次の版を決め、版の PR を作り直す。
+  # 版の PR をマージすると、タグ（vX.Y.Z）と GitHub Release ができ、次の publish のジョブが npm に出す。
+  release-please:
+    name: release-please
+    # main の検査が通った commit にだけ版を出すため、ci の後に置く
+    needs: [ci]
+    if: ${{ !cancelled() && needs.ci.result == 'success' && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+        id: release
+        with:
+          token: ${{ github.token }}
+
+  # npm には trusted publishing（GitHub Actions の OIDC）で出すので、npm のトークンを置かない。
+  # 組み立ての処理が無いので、依存を入れずに出す。依存の導入時のスクリプトを、npm に出す権限のあるジョブで動かさないため。
+  publish:
+    name: publish
+    needs: [release-please]
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # npm の trusted publishing と、来歴（provenance）の署名に使う
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          registry-url: https://registry.npmjs.org
+      - run: npm publish --provenance --access public
