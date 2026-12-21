@@ -17,7 +17,7 @@ let bad = 0;
 for (const { dir, code } of cases) {
   const work = mkdtempSync(join(tmpdir(), "ts-standard-publint-"));
   cpSync(join(fixtures, dir), work, { recursive: true });
-  const run = spawnSync(process.execPath, [check, work], { encoding: "utf8" });
+  const run = spawnSync(process.execPath, [check], { cwd: work, encoding: "utf8" });
   rmSync(work, { recursive: true, force: true });
   const out = run.stdout + run.stderr;
   const passed = code === null ? run.status === 0 : run.status !== 0 && out.includes(code);
