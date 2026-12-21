@@ -146,6 +146,7 @@ Oxfmt が自分で見つける設定ファイルは `.oxfmtrc.json` だけなの
 
 - 型を使うルールは、`no-floating-promises`・`no-misused-promises`・`switch-exhaustiveness-check` などです。全部の名前は `oxlint/base.json` にあります。
 - テストのファイルでは、大きさの上限と `no-non-null-assertion` を外しています。
+- 行数の上限は、空行とコメントの行も数えます。ESLint の既定の数え方で、数えない数え方より厳しいからです。
 - テストの `only`・`skip` は、名前で止めています。Oxlint のテスト用のルールは、Vitest と Jest の書き方だけを見て、`node:test` と Playwright の書き方を見ないためです。`test("…", { skip: true }, …)` の形は見つけられません。
 - `no-floating-promises` は、`node:test` の `test`・`describe` などの呼び出しを通します。戻り値の Promise を待たない書き方が、その道具の決まった使い方だからです。
 - `react.json` は、フックの決まり（`rules-of-hooks`・`exhaustive-deps`）とアクセシビリティ（`jsx-a11y`）を足します。`next.json` は、Next.js のルールを足します。
