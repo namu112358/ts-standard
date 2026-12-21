@@ -70,6 +70,7 @@ npm に `@namu112358/ts-standard` の名前で出しています。
 | Playwright の設定 | `playwright/base.mjs` | 画面のテストの動かし方 |
 | Knip の設定 | `knip/base.mjs` | 使っていないファイル・export・依存 |
 | Fallow の設定 | `fallow.json` | 変更が持ち込んだ負債（使われないコード・複雑さ・重複） |
+| 型の網羅の合否 | `check-type-coverage` のコマンド | `any` になった値を残さない |
 | ast-grep のルール | `ast-grep/rules/` | Oxlint が見ない書き方（その場の無効化・テストを外すオプション） |
 
 ## 使い方
@@ -143,6 +144,29 @@ Oxfmt が自分で見つける設定ファイルは `.oxfmtrc.json` だけなの
 | `verbatimModuleSyntax` | 型だけの import を `import type` と書かせ、実行のときに残る import を見た目どおりにする |
 | `isolatedModules` | ファイルごとに変換する道具（バンドラなど）で動かないコードを止める |
 
+### 型の網羅（type-coverage）
+
+道具は `pnpm add --save-dev --save-exact type-coverage` で入れます。
+
+tsc は、`any` の値を使っても止めません。type-coverage は、型が `any` になった識別子を数えます。`check-type-coverage` のコマンドが、決まった指定で流します。
+
+| 指定 | 理由 |
+| --- | --- |
+| `--at-least 100` | `any` を 1 つも残さない。「閾値の決め方」のとおり、厳しいほうにする |
+| `--strict` | `any[]`・`Promise<any>` のような、型引数の中の `any` も数える。`!`（null でないと言い切る書き方）と、`as` で型を言い切る書き方も数える。`as const` と `as unknown` は数えない |
+| `--detail`・`--show-relative-path` | 数えた場所を、相対のパスで出す |
+| `--report-unused-ignore` | 要らなくなった無効化のコメントも出す |
+
+```json
+{
+  "lint:type-coverage": "check-type-coverage"
+}
+```
+
+- リポジトリの直下の `tsconfig.json` を読みます。ほかの指定は、そのまま `type-coverage` に渡ります。
+- TypeScript 7.0 では動きません。7.1 以降か、6 以前を使います。
+- `type-coverage:ignore-next-line` などの、その場の無効化のコメントは、ast-grep の `no-inline-suppression` が止めます。
+
 ## Lint（Oxlint）
 
 違反はすべて止めます。警告のまま残すルールはありません。
@@ -207,6 +231,7 @@ Markdown は整形しません。文書の検査は、このパッケージで�
 | Oxlint | `oxlint --suppress-all` で `oxlint-suppressions.json` を作る |
 | dependency-cruiser | `depcruise --config .dependency-cruiser.mjs -T baseline -f .dependency-cruiser-known-violations.json <対象>` で一覧を作る。`check-depcruise` は、この一覧があれば、載った違反を数えない |
 | tsc・jscpd | 一覧を持てないので、違反を直してから入れる |
+| type-coverage | 一覧を持てないので、`any` を直してから入れる |
 | Knip | 一覧を持てないので、違反を直してから入れる |
 | Fallow | 一覧は要らない。`fallow audit --base` が、土台の commit との差だけを数える |
 | ast-grep | 一覧を持てないので、違反を直してから入れる |
@@ -394,7 +419,7 @@ Oxlint のルールでは見られない書き方を、構文木で止めます�
 
 | ルール | 見るもの | 理由 |
 | --- | --- | --- |
-| `no-inline-suppression` | `oxlint-disable`・`@ts-ignore`・`NOSONAR`・`istanbul ignore` などの、その場の無効化 | 無効化した所から、検査で防げたはずの誤りが入る。Oxlint は自分の無効化のコメントを止めない。理由を書いた `@ts-expect-error` だけは通す |
+| `no-inline-suppression` | `oxlint-disable`・`@ts-ignore`・`NOSONAR`・`istanbul ignore`・`type-coverage:ignore` などの、その場の無効化 | 無効化した所から、検査で防げたはずの誤りが入る。Oxlint は自分の無効化のコメントを止めない。理由を書いた `@ts-expect-error` だけは通す |
 | `no-test-skip-option` | `test("…", { skip: true }, …)` のような、テストを外す・流し直すオプション | Oxlint のテストのルールは、`test.skip` のような名前の形しか見ない |
 
 どちらのルールも、`.ts` と `.tsx` を見ます。
