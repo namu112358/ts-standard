@@ -39,6 +39,35 @@ jobs:
       - name: gitleaks（秘密の値の書き込み）
         run: go run github.com/zricethezav/gitleaks/v8@v8.30.1 dir . --no-banner --redact
 
+  # Supabase の検査の道具は、起こした DB に対して動く。Docker で DB だけを起こして、合否を確かめる。
+  supabase:
+    name: supabase
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: DB だけの Supabase を起こす
+        env:
+          DO_NOT_TRACK: "1"
+        run: |
+          workdir="$RUNNER_TEMP/supabase-project"
+          mkdir -p "$workdir"
+          pnpm exec supabase init --workdir "$workdir" --yes
+          pnpm exec supabase start --workdir "$workdir" -x gotrue,realtime,storage-api,imgproxy,kong,mailpit,postgrest,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+          echo "SUPABASE_WORKDIR=$workdir" >> "$GITHUB_ENV"
+      - name: Supabase の検査の道具のテストを流す
+        env:
+          DO_NOT_TRACK: "1"
+        run: pnpm run test:supabase
+
   pr-title:
     name: pr-title
     if: github.event_name == 'pull_request'
@@ -56,7 +85,7 @@ jobs:
     name: ci
     # needs が落ちてもこのジョブを動かし、skipped でなく失敗を返すため
     if: always()
-    needs: [check, pr-title]
+    needs: [check, supabase, pr-title]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

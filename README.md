@@ -211,6 +211,7 @@ Markdown は整形しません。文書の検査は、このパッケージで�
 | Fallow | 一覧は要らない。`fallow audit --base` が、土台の commit との差だけを数える |
 | ast-grep | 一覧を持てないので、違反を直してから入れる |
 | Squawk | 流し終えたマイグレーションは直せないので、新しいファイルだけを検査する |
+| Supabase Lint | 一覧を持てないので、違反を直してから入れる |
 
 - 一覧のファイルは commit し、`CODEOWNERS` で持ち主の承認を要るようにします。
 - 一覧は減らす一方にします。Oxlint は、直した違反が一覧に残ると落ちます。`oxlint --prune-suppressions` で消します。
@@ -443,6 +444,27 @@ pnpm は、`@ast-grep/cli` の導入時のスクリプトを既定で止めま�
 - 流し終えたマイグレーションは、書き換えられません。今あるリポジトリでは、PR で足したファイルだけを渡します。
 - Supabase の CLI が transaction で包むことは、Supabase の文書にあります。
   - [Partial migrations and schema inconsistencies from embedded transactions](https://supabase.com/kb/troubleshooting/partial-migrations-and-schema-inconsistencies-from-embedded-transactions)
+
+### 関数の検査（Supabase Lint）
+
+道具は `pnpm add --save-dev --save-exact supabase` で入れます。
+
+`supabase db lint` は、plpgsql_check で PL/pgSQL の関数を検査します。無い列を読む・型の合わない値を入れる、などの誤りを、関数を呼ぶ前に見つけます。`check-supabase-lint` のコマンドが、決まった指定で `supabase db lint` を流します。
+
+| 指定 | 理由 |
+| --- | --- |
+| `--level warning`・`--fail-on warning` | 警告から出して、警告で落とす。CLI の既定は「落とさない」（`--fail-on none`）で、出すだけになる |
+| `--schema public` | 既定では、Supabase が持つスキーマ（`extensions` など）も見る。そこには使う側で直せない指摘がある |
+
+```json
+{
+  "lint:db": "check-supabase-lint"
+}
+```
+
+- 起こした DB に対して動きます。先に `supabase start` で起こします。
+- 自分のスキーマを足すときは、`--schema public,app` のように渡します。渡すと、`public` の既定は使いません。
+- ほかの指定は、そのまま `supabase db lint` に渡ります。
 
 ## 版
 
