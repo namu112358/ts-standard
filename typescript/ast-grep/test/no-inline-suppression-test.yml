@@ -1,0 +1,15 @@
+id: no-inline-suppression
+valid:
+  - "// @ts-expect-error 型の無いライブラリの戻り値を読む"
+  - "// 普通の説明 https://example.com"
+  - "/* prettier-ignore */"
+invalid:
+  - "// oxlint-disable-next-line no-explicit-any"
+  - "// eslint-disable-line"
+  - "// @ts-ignore"
+  - "// @ts-nocheck"
+  - "// @ts-expect-error"
+  - "/* istanbul ignore next */"
+  - "/* c8 ignore next */"
+  - "// NOSONAR"
+  - "// fallow-ignore-next-line"

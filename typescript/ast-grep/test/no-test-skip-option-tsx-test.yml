@@ -1,0 +1,11 @@
+id: no-test-skip-option-tsx
+valid:
+  - 'test("通る", () => {});'
+  - 'test("時間を延ばす", { timeout: 1000 }, () => {});'
+  - "render({ only: true });"
+invalid:
+  - 'test("外す", { skip: true }, () => {});'
+  - 'it("これだけ", { only: true }, () => {});'
+  - 'describe("まだ", { todo: true }, () => {});'
+  - 'test("流し直す", { retry: 2 }, () => {});'
+  - 'test.describe("流し直す", { retries: 2 }, () => {});'
