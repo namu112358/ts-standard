@@ -1,15 +1,10 @@
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-const workdir = process.env.SUPABASE_WORKDIR;
-if (!workdir) {
-  console.error("SUPABASE_WORKDIR に、Supabase を起こしたディレクトリを渡す。");
-  process.exit(1);
-}
-const dbUrl =
-  process.env.SUPABASE_DB_URL ?? "postgresql://postgres:postgres@127.0.0.1:54322/postgres";
+import { resetAndApply, supabaseWorkdir } from "../../test/db.mjs";
+
+const workdir = supabaseWorkdir();
 const check = fileURLToPath(new URL("../check.mjs", import.meta.url));
-const reset = fileURLToPath(new URL("../../test/reset.sql", import.meta.url));
 const fixture = (name) => fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url));
 
 const cases = [
@@ -20,13 +15,9 @@ const cases = [
 
 let bad = 0;
 for (const { file, pass } of cases) {
-  const apply = spawnSync(
-    "psql",
-    [dbUrl, "-q", "-v", "ON_ERROR_STOP=1", "-f", reset, "-f", fixture(file)],
-    { encoding: "utf8" },
-  );
-  if (apply.status !== 0) {
-    console.log(`NG  ${file}: SQL を流せなかった\n${apply.stderr}`);
+  const applyError = resetAndApply(fixture(file));
+  if (applyError) {
+    console.log(`NG  ${file}: SQL を流せなかった\n${applyError}`);
     bad++;
     continue;
   }
