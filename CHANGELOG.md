@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.0](https://github.com/namu112358/ts-standard/compare/v1.2.0...v1.3.0) (2026-12-21)
+
+
+### 機能
+
+* any になった値を残さない type-coverage の検査を足す ([#26](https://github.com/namu112358/ts-standard/issues/26)) ([0619228](https://github.com/namu112358/ts-standard/commit/06192280e41ea205ea0f87262b45f5cf5859c678))
+* 公開するパッケージの型を arethetypeswrong で検査する ([#29](https://github.com/namu112358/ts-standard/issues/29)) ([16740a8](https://github.com/namu112358/ts-standard/commit/16740a8a03bffcba01e7c05a5de70dea79653529))
+* 公開するパッケージを publint で検査する library/ の入口を足す ([#27](https://github.com/namu112358/ts-standard/issues/27)) ([0d2b068](https://github.com/namu112358/ts-standard/commit/0d2b0688d33ec8ec48a0754aebf59489887de684))
+
 ## [1.2.0](https://github.com/namu112358/ts-standard/compare/v1.1.0...v1.2.0) (2026-12-21)
 
 
