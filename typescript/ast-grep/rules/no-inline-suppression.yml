@@ -5,7 +5,7 @@ message: 検査を、その場のコメントで黙らせない
 note: 出た場所を直す。理由の要る例外は、設定のファイルに書く。`@ts-expect-error` は、後ろに理由を書いたときだけ通す
 rule:
   kind: comment
-  regex: '(oxlint-disable|eslint-disable|biome-ignore|@ts-ignore|@ts-nocheck|fallow-ignore|NOSONAR|c8 ignore|istanbul ignore|v8 ignore|@ts-expect-error[\s:-]*(\*/)?$)'
+  regex: '(oxlint-disable|eslint-disable|biome-ignore|@ts-ignore|@ts-nocheck|fallow-ignore|type-coverage:ignore|NOSONAR|c8 ignore|istanbul ignore|v8 ignore|@ts-expect-error[\s:-]*(\*/)?$)'
 ---
 id: no-inline-suppression-tsx
 language: Tsx
@@ -14,4 +14,4 @@ message: 検査を、その場のコメントで黙らせない
 note: 出た場所を直す。理由の要る例外は、設定のファイルに書く。`@ts-expect-error` は、後ろに理由を書いたときだけ通す
 rule:
   kind: comment
-  regex: '(oxlint-disable|eslint-disable|biome-ignore|@ts-ignore|@ts-nocheck|fallow-ignore|NOSONAR|c8 ignore|istanbul ignore|v8 ignore|@ts-expect-error[\s:-]*(\*/)?$)'
+  regex: '(oxlint-disable|eslint-disable|biome-ignore|@ts-ignore|@ts-nocheck|fallow-ignore|type-coverage:ignore|NOSONAR|c8 ignore|istanbul ignore|v8 ignore|@ts-expect-error[\s:-]*(\*/)?$)'
