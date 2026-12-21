@@ -1,5 +1,5 @@
 # 依存の更新の PR を、週に 1 回まとめて出す。
-# - GitHub Actions: 共通のワークフローとアクションを SHA で固定しているので、更新はここに任せる。
+# - GitHub Actions: 外のアクションを SHA で固定しているので、更新はここに任せる。
 # - npm: package.json と pnpm-lock.yaml。版のタグで参照する check-presets も、ここで上がる。
 #   Git の依存が上がるのは、参照がタグの形（#vX.Y.Z）で、pnpm が 11 以上のときだけ。commit の SHA の参照は上がらない。
 version: 2
@@ -11,11 +11,13 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+    # 共通のワークフロー（ts-standard）は、雛形の版と揃えるため copier update で上げる。Dependabot では上げない。
+    ignore:
+      - dependency-name: "namu112358/ts-standard/*"
     # 外のアクションは、公開から 3 日（既定）待ってから上げる。
-    # 自分たちの組織の共通のワークフローは、公開の前にレビューと CI を通っているので待たない。
     cooldown:
       exclude:
-        - "azusa-denki/*"
+        - "namu112358/*"
   - package-ecosystem: npm
     directory: /
     schedule:

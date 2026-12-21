@@ -1,0 +1,48 @@
+name: dependency-review
+
+on:
+  workflow_call:
+    inputs:
+      runs-on:
+        description: ジョブを動かす実行機のラベル
+        type: string
+        default: ubuntu-latest
+      allow-dependencies-licenses:
+        description: ライセンスの検査から外す部品の purl（カンマ区切り）
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    name: dependency-review
+    runs-on: ${{ inputs.runs-on }}
+    timeout-minutes: 5
+    steps:
+      # ジョブを飛ばすと skipped になり、呼ぶ側のまとめのジョブが失敗にするため、手順を飛ばす
+      - name: PR でないので、確かめを飛ばす
+        if: github.event_name != 'pull_request' && github.event_name != 'merge_group'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: echo "起動は $EVENT_NAME です。依存の差分は PR でだけ確かめます。"
+      - name: 依存の脆弱性とライセンスを確かめる
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          fail-on-scopes: runtime, development, unknown
+          comment-summary-in-pr: never
+          # 許可リストは、人の判断なしに入れてよいライセンスだけを並べる。次をすべて満たすもの。
+          #   1. 使う・改変する・商用で使う・配ることに、制限が無い。
+          #   2. 自分のコードに、ソースを公開する義務が及ばない。
+          #   3. 部品を書き換えずに使うかぎり、守る義務は、表示を残すことと、部品のソースの場所を示すことだけ。
+          # 部品を書き換えて配るときは、人が判断する（機械は、書き換えたかを見ない）。
+          # リストに無いライセンスの部品は PR が落ち、人が判断する。
+          # 個別に通すときは、入力 allow-dependencies-licenses に書く。
+          allow-licenses: >-
+            MIT, MIT-0, MIT-CMU, Apache-2.0, BSD-2-Clause, BSD-2-Clause-Views, BSD-3-Clause, ISC, 0BSD, BSL-1.0, Zlib,
+            BlueOak-1.0.0, Unlicense, CC0-1.0, MPL-2.0, Python-2.0, Python-2.0.1, PSF-2.0, LicenseRef-scancode-protobuf,
+            CC-BY-3.0, CC-BY-4.0, OFL-1.1
+          allow-dependencies-licenses: ${{ inputs.allow-dependencies-licenses }}

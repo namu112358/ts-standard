@@ -1,4 +1,5 @@
 # PR と main で、雛形から作ったリポジトリの検査が通るかを、質問の組み合わせごとに確かめる。
+# on: workflow_call を持つファイル（node-check など）は、製品が呼ぶ共通のワークフロー。このファイルは呼ぶものではない。
 # マージの条件にするのは、最後のまとめのジョブ（ci）だけ。
 name: CI
 
@@ -17,27 +18,18 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # このリポジトリは公開の個人リポジトリなので、Azusa-denki の private な共通のワークフローを呼べない。手順をここに書く。
+  # 製品が呼ぶ共通のワークフローを、このリポジトリ自身にも同じ版で当てる。
   check:
-    name: check
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .node-version
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run check
-      # 道具は版で固定する。Go のモジュールは checksum DB が確かめる
-      - name: actionlint（ワークフローの構文と式）
-        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -color
-      - name: gitleaks（秘密の値の書き込み）
-        run: go run github.com/zricethezav/gitleaks/v8@v8.30.1 dir . --no-banner --redact
+    uses: ./.github/workflows/node-check.yml
+
+  actionlint:
+    uses: ./.github/workflows/workflow-lint.yml
+
+  secret-scan:
+    uses: ./.github/workflows/secret-scan.yml
+
+  dependency-review:
+    uses: ./.github/workflows/dependency-review.yml
 
   render:
     name: render (${{ matrix.args }})
@@ -87,7 +79,7 @@ jobs:
     name: ci
     # needs が落ちてもこのジョブを動かし、skipped でなく失敗を返すため
     if: always()
-    needs: [check, render, pr-title]
+    needs: [check, render, actionlint, secret-scan, dependency-review, pr-title]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

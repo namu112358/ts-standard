@@ -45,13 +45,31 @@ copier update
 | 仕分け | ファイル | 揃え方 |
 | --- | --- | --- |
 | 入口だけ置く | tsconfig.json、.oxlintrc.json、oxfmt.config.mjs、vitest.config.mjs、.textlintrc.json、.markdownlint-cli2.jsonc | 中身は [check-presets](https://github.com/namu112358/check-presets) にある。版は Dependabot が上げる |
-| 入口だけ置く | .github/workflows/ci.yml | 中身は [reusable-workflows](https://github.com/Azusa-denki/reusable-workflows) にある。SHA で呼ぶ |
+| 入口だけ置く | .github/workflows/ci.yml | 中身はこのリポジトリの共通のワークフローにある。雛形の commit の SHA で呼び、copier update が上げる |
 | 入口だけ置く | lefthook.yml | 中身はこのリポジトリの lefthook-common.yml にある |
 | 中身ごと配る | package.json、AGENTS.md、CLAUDE.md、.claude/settings.json、.github/ のテンプレートと dependabot.yml、.editorconfig、.gitignore、.node-version、pnpm-workspace.yaml、scripts/check-all.mjs、docs/github-writing.md | copier update の差分で届く |
 | 最初だけ配る | README.md、docs/agents/project.md、.dependency-cruiser.mjs、.mergify.yml、.env.example、next.config.ts、vercel.json、supabase/config.toml、src/ | copier.yml の `_skip_if_exists`。以後は製品側で育てる |
 | 製品固有 | src/ の中身、supabase/migrations/、pnpm-lock.yaml | ここは関与しない |
 
 製品だけの説明と罠は docs/agents/project.md に書きます。AGENTS.md は中身ごと配るので、製品側で直すと更新のたびに衝突します。
+
+## 共通のワークフロー
+
+製品の CI が呼ぶ Reusable Workflow を、`.github/workflows/` に置いています。`on: workflow_call` を持つファイルが、呼ぶものです。入力は、各ファイルの `on.workflow_call.inputs` が正です。
+
+| ワークフロー | 中身 |
+| --- | --- |
+| node-check.yml | `pnpm install` と `pnpm run check` |
+| workflow-lint.yml | actionlint |
+| secret-scan.yml | gitleaks。PR・push の差分の範囲だけを見る |
+| dependency-review.yml | PR で増えた依存の脆弱性とライセンス |
+
+- 製品の ci.yml は、雛形の commit の SHA で呼びます。雛形と共通のワークフローは、いつも同じ版になります。
+- 必須のチェックにするのは、呼ぶ側のまとめのジョブ（`ci`）です。
+- このリポジトリは公開なので、どのリポジトリからも呼べます。費用は、呼ぶ側のリポジトリにかかります。
+- 決まりは [Azusa-denki/reusable-workflows](https://github.com/Azusa-denki/reusable-workflows) から引き継ぎます。アクションは SHA で固定し、`permissions` は要るものだけにし、`secrets: inherit` と `pull_request_target` を使いません。
+
+共通のワークフローを変えたら、PR の題を `feat:` か `fix:` にします。`ci:` のままだと版が出ず、製品に届きません。
 
 ## ファイルでない設定の監査
 

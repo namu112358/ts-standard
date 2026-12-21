@@ -1,7 +1,7 @@
-# PR と main で、共通のワークフロー（azusa-denki/reusable-workflows）の検査を回す。
+{% raw %}# PR と main で、共通のワークフロー（namu112358/ts-standard の .github/workflows）の検査を回す。
 # - 中身は共通のワークフローが持つ。ここには呼び出しと、まとめのジョブだけを置く。
 # - マージの条件にするのは、最後のまとめのジョブ（ci）だけ。ジョブを足しても、ルールセットの側を直さずに済む。
-# - 共通のワークフローは commit の SHA で固定し、行末に版を書く。更新は Dependabot が PR で出す。
+# - 共通のワークフローは、このリポジトリを作った・更新した雛形の commit の SHA で固定し、行末に版を書く。copier update が上げる。
 name: CI
 
 on:
@@ -18,16 +18,16 @@ concurrency:
 
 jobs:
   check:
-    uses: azusa-denki/reusable-workflows/.github/workflows/node-check.yml@1ea0c0e28cb997eae83995798a0c4486bdf42c9e # v1.1.2
+    uses: namu112358/ts-standard/.github/workflows/node-check.yml@{% endraw %}{{ _copier_conf.vcs_ref_hash }} # {{ _copier_answers._commit }}{% raw %}
 
   actionlint:
-    uses: azusa-denki/reusable-workflows/.github/workflows/workflow-lint.yml@1ea0c0e28cb997eae83995798a0c4486bdf42c9e # v1.1.2
+    uses: namu112358/ts-standard/.github/workflows/workflow-lint.yml@{% endraw %}{{ _copier_conf.vcs_ref_hash }} # {{ _copier_answers._commit }}{% raw %}
 
   dependency-review:
-    uses: azusa-denki/reusable-workflows/.github/workflows/dependency-review.yml@1ea0c0e28cb997eae83995798a0c4486bdf42c9e # v1.1.2
+    uses: namu112358/ts-standard/.github/workflows/dependency-review.yml@{% endraw %}{{ _copier_conf.vcs_ref_hash }} # {{ _copier_answers._commit }}{% raw %}
 
   secret-scan:
-    uses: azusa-denki/reusable-workflows/.github/workflows/secret-scan.yml@1ea0c0e28cb997eae83995798a0c4486bdf42c9e # v1.1.2
+    uses: namu112358/ts-standard/.github/workflows/secret-scan.yml@{% endraw %}{{ _copier_conf.vcs_ref_hash }} # {{ _copier_answers._commit }}{% raw %}
 
   ci:
     name: ci
@@ -48,3 +48,4 @@ jobs:
               exit 1
             fi
           done
+{% endraw %}

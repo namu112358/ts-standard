@@ -1,0 +1,29 @@
+name: node-check
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      # ロックファイルが Git の依存を SSH の形で持ち、CI には鍵が無いため
+      - name: Git の依存を HTTPS で取る
+        run: git config --global url."https://github.com/".insteadOf "git@github.com:"
+      - name: 依存を入れる
+        run: pnpm install --frozen-lockfile
+      - name: すべての検査を流す
+        run: pnpm run check
