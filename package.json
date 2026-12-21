@@ -29,7 +29,7 @@
     "provenance": true
   },
   "scripts": {
-    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs",
+    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && ast-grep test --skip-snapshot-tests",
     "lint": "oxlint",
     "lint:docs": "textlint README.md",
     "lint:md": "markdownlint-cli2 README.md",
@@ -38,6 +38,7 @@
     "check": "pnpm test && pnpm run lint && pnpm run format:check && pnpm run lint:docs && pnpm run lint:md"
   },
   "devDependencies": {
+    "@ast-grep/cli": "0.51.4",
     "@playwright/test": "1.65.2",
     "markdownlint-cli2": "0.24.2",
     "oxfmt": "0.83.0",
@@ -48,6 +49,7 @@
     "vitest": "5.1.2"
   },
   "peerDependencies": {
+    "@ast-grep/cli": ">=0.40",
     "@playwright/test": ">=1.50",
     "dependency-cruiser": ">=18",
     "jscpd": ">=5",
@@ -72,6 +74,9 @@
       "optional": true
     },
     "@playwright/test": {
+      "optional": true
+    },
+    "@ast-grep/cli": {
       "optional": true
     }
   },

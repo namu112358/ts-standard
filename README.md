@@ -49,6 +49,7 @@ npm に `@namu112358/ts-standard` の名前で出しています。
 | jscpd の設定 | `jscpd.json` | コードの重複 |
 | Vitest の設定 | `vitest/base.mjs` | テストの動かし方 |
 | Playwright の設定 | `playwright/base.mjs` | 画面のテストの動かし方 |
+| ast-grep のルール | `ast-grep/rules/` | Oxlint が見ない書き方（その場の無効化・テストを外すオプション） |
 
 ## 使い方
 
@@ -184,6 +185,7 @@ Markdown は整形しません。文書の検査は、このパッケージで�
 | Oxlint | `oxlint --suppress-all` で `oxlint-suppressions.json` を作る |
 | dependency-cruiser | `depcruise --config .dependency-cruiser.mjs -T baseline -f .dependency-cruiser-known-violations.json <対象>` で一覧を作る。`check-depcruise` は、この一覧があれば、載った違反を数えない |
 | tsc・jscpd | 一覧を持てないので、違反を直してから入れる |
+| ast-grep | 一覧を持てないので、違反を直してから入れる |
 
 - 一覧のファイルは commit し、`CODEOWNERS` で持ち主の承認を要るようにします。
 - 一覧は減らす一方にします。Oxlint は、直した違反が一覧に残ると落ちます。`oxlint --prune-suppressions` で消します。
@@ -291,6 +293,36 @@ export default defineConfig({
 ```
 
 Playwright には設定を混ぜる関数が無いので、広げて足します。テストの置き場・ブラウザ・起動するサーバーは、使う側で決めます。
+
+## 構文の検査（ast-grep）
+
+道具は `pnpm add --save-dev --save-exact @ast-grep/cli` で入れます。
+
+Oxlint のルールでは見られない書き方を、構文木で止めます。
+
+| ルール | 見るもの | 理由 |
+| --- | --- | --- |
+| `no-inline-suppression` | `oxlint-disable`・`@ts-ignore`・`NOSONAR`・`istanbul ignore` などの、その場の無効化 | 無効化した所から、検査で防げたはずの誤りが入る。Oxlint は自分の無効化のコメントを止めない。理由を書いた `@ts-expect-error` だけは通す |
+| `no-test-skip-option` | `test("…", { skip: true }, …)` のような、テストを外す・流し直すオプション | Oxlint のテストのルールは、`test.skip` のような名前の形しか見ない |
+
+どちらのルールも、`.ts` と `.tsx` を見ます。
+
+`sgconfig.yml`:
+
+```yaml
+ruleDirs:
+  - node_modules/@namu112358/ts-standard/typescript/ast-grep/rules
+```
+
+```json
+{
+  "lint:ast-grep": "ast-grep scan"
+}
+```
+
+リポジトリだけのルールは、`ruleDirs` に自分のディレクトリを足して書きます。
+
+pnpm は、`@ast-grep/cli` の導入時のスクリプトを既定で止めます。止めたままでも動きますが、起動のたびに警告が出ます。`pnpm-workspace.yaml` の `allowBuilds` で `"@ast-grep/cli": true` にします。
 
 ## 版
 
