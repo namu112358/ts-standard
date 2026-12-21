@@ -1,0 +1,11 @@
+{
+  "name": "fixture-ng-suggestion",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "index.mjs"
+  ],
+  "exports": {
+    ".": "./index.mjs"
+  }
+}

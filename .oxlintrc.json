@@ -7,5 +7,9 @@
     "respectEslintDisableDirectives": false,
     "denyWarnings": true
   },
-  "ignorePatterns": ["typescript/*/test/fixtures/**", "react/*/test/fixtures/**"]
+  "ignorePatterns": [
+    "typescript/*/test/fixtures/**",
+    "react/*/test/fixtures/**",
+    "library/*/test/fixtures/**"
+  ]
 }

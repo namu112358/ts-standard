@@ -1,0 +1,12 @@
+{
+  "name": "fixture-ok",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "index.js"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  }
+}

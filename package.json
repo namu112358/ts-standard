@@ -9,6 +9,7 @@
   },
   "bin": {
     "check-depcruise": "./typescript/dependency-cruiser/check.mjs",
+    "check-publint": "./library/publint/check.mjs",
     "check-react-doctor": "./react/doctor/check.mjs",
     "check-supabase-advisors": "./supabase/advisors/check.mjs",
     "check-supabase-lint": "./supabase/lint/check.mjs",
@@ -20,7 +21,9 @@
     "supabase/",
     "!supabase/**/test/",
     "react/",
-    "!react/**/test/"
+    "!react/**/test/",
+    "library/",
+    "!library/**/test/"
   ],
   "type": "module",
   "exports": {
@@ -41,14 +44,15 @@
     "provenance": true
   },
   "scripts": {
-    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && node typescript/knip/test/run.mjs && node typescript/fallow/test/run.mjs && node typescript/fallow/test/audit.mjs && node typescript/type-coverage/test/run.mjs && ast-grep test --skip-snapshot-tests && node supabase/squawk/test/run.mjs && node react/doctor/test/run.mjs",
+    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && node typescript/knip/test/run.mjs && node typescript/fallow/test/run.mjs && node typescript/fallow/test/audit.mjs && node typescript/type-coverage/test/run.mjs && ast-grep test --skip-snapshot-tests && node supabase/squawk/test/run.mjs && node react/doctor/test/run.mjs && node library/publint/test/run.mjs",
     "test:supabase": "node supabase/lint/test/run.mjs && node supabase/advisors/test/run.mjs",
     "lint": "oxlint",
     "lint:docs": "textlint README.md",
     "lint:md": "markdownlint-cli2 README.md",
     "format": "oxfmt -c oxfmt.config.mjs",
     "format:check": "oxfmt -c oxfmt.config.mjs --check",
-    "check": "pnpm test && pnpm run lint && pnpm run format:check && pnpm run lint:docs && pnpm run lint:md"
+    "check": "pnpm test && pnpm run lint && pnpm run lint:package && pnpm run format:check && pnpm run lint:docs && pnpm run lint:md",
+    "lint:package": "node library/publint/check.mjs"
   },
   "devDependencies": {
     "@ast-grep/cli": "0.51.4",
@@ -61,6 +65,7 @@
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
+    "publint": "0.3.25",
     "react-doctor": "0.9.23",
     "squawk-cli": "2.75.0",
     "supabase": "3.7.0",
@@ -79,6 +84,7 @@
     "knip": ">=6",
     "oxlint": ">=1.96.0",
     "oxlint-tsgolint": ">=7",
+    "publint": ">=0.3.25",
     "react-doctor": ">=0.9.23",
     "squawk-cli": ">=2",
     "supabase": ">=3",
@@ -120,6 +126,9 @@
       "optional": true
     },
     "react-doctor": {
+      "optional": true
+    },
+    "publint": {
       "optional": true
     },
     "type-coverage": {
