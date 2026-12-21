@@ -1,0 +1,4 @@
+# 公開から 3 日たっていない版を入れない（単位は分）。
+minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  - "@namu112358/check-presets"

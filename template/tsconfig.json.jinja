@@ -1,0 +1,23 @@
+{
+  "extends": ["textlint-rule-preset-check-presets/typescript/tsconfig.json"],
+  "compilerOptions": {
+    "target": "esnext",
+{%- if framework == 'next' %}
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "resolveJsonModule": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "plugins": [{ "name": "next" }],
+{%- else %}
+    "module": "nodenext",
+{%- endif %}
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "checkJs": true,
+    "types": ["node"]
+  },
+  "include": [{% if framework == 'next' %}"next-env.d.ts", ".next/types/**/*.ts", "*.ts", {% endif %}"src", "scripts", "tests"]
+}

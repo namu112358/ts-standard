@@ -1,0 +1,18 @@
+# 製品リポジトリの lefthook.yml が remotes で読む、共通の Git フック。
+# - コミットの前: 入れたファイルだけを整形し、Lint を掛ける。整形で変わったファイルは、そのコミットに入れ直す。
+# - push の前: すべての検査（pnpm run check）。CI と同じものを手元で先に流す。
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      glob: "*.{js,mjs,cjs,ts,mts,cts,tsx,jsx,json,jsonc}"
+      run: pnpm exec oxfmt -c oxfmt.config.mjs {staged_files}
+      stage_fixed: true
+    - name: lint
+      glob: "*.{js,mjs,cjs,ts,mts,cts,tsx,jsx}"
+      run: pnpm exec oxlint {staged_files}
+
+pre-push:
+  jobs:
+    - name: check
+      run: pnpm run check

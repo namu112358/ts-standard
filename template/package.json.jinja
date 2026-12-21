@@ -1,0 +1,50 @@
+{
+  "name": "{{ project_name }}",
+  "private": true,
+  "type": "module",
+  "scripts": {
+{%- if framework == 'next' %}
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+{%- endif %}
+    "typecheck": "{% if framework == 'next' %}next typegen && {% endif %}tsc --noEmit",
+    "lint": "oxlint",
+    "lint:arch": "check-depcruise src scripts",
+    "lint:dup": "jscpd --config node_modules/textlint-rule-preset-check-presets/typescript/jscpd.json src scripts",
+    "lint:docs": "textlint \"**/*.md\"",
+    "lint:md": "markdownlint-cli2 \"**/*.md\"",
+    "format": "oxfmt -c oxfmt.config.mjs",
+    "format:check": "oxfmt -c oxfmt.config.mjs --check",
+    "test": "vitest run",
+    "check": "node scripts/check-all.mjs",
+    "prepare": "lefthook install"
+  },
+{%- if framework == 'next' %}
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+{%- endif %}
+  "devDependencies": {
+    "@swc/core": "1.16.30",
+    "@types/node": "26.6.12",
+{%- if framework == 'next' %}
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+{%- endif %}
+    "dependency-cruiser": "18.9.1",
+    "jscpd": "5.4.3",
+    "lefthook": "2.3.3",
+    "markdownlint-cli2": "0.24.2",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "textlint": "16.1.4",
+    "textlint-rule-preset-check-presets": "npm:@namu112358/check-presets@1.4.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

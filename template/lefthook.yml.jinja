@@ -1,0 +1,8 @@
+# Git のフックは ts-standard の共通の定義（lefthook-common.yml）を読む。
+# - ref は、このリポジトリを作った・更新した雛形の版。copier update が上げる。
+# - このリポジトリだけのフックは、下に足す。共通のフックを切る設定は足さない。
+remotes:
+  - git_url: https://github.com/namu112358/ts-standard
+    ref: {{ _copier_answers._commit }}
+    configs:
+      - lefthook-common.yml

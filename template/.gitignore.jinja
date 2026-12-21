@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+{%- if framework == 'next' %}
+.next/
+next-env.d.ts
+{%- endif %}
+{%- if use_vercel %}
+.vercel/
+{%- endif %}
+{%- if use_supabase %}
+supabase/.branches/
+supabase/.temp/
+{%- endif %}

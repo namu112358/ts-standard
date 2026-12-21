@@ -1,0 +1,25 @@
+{
+  "name": "ts-standard",
+  "version": "0.0.0-semantically-released",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/render.mjs --framework none && node tests/render.mjs --framework next --supabase",
+    "lint": "oxlint scripts tests",
+    "lint:docs": "textlint README.md",
+    "lint:md": "markdownlint-cli2 README.md",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "check": "pnpm run lint && pnpm run format:check && pnpm run lint:docs && pnpm run lint:md"
+  },
+  "devDependencies": {
+    "conventional-changelog-conventionalcommits": "10.4.1",
+    "markdownlint-cli2": "0.24.2",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "semantic-release": "26.0.1",
+    "textlint": "16.1.4",
+    "textlint-rule-preset-check-presets": "npm:@namu112358/check-presets@1.4.0"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

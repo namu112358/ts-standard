@@ -1,0 +1,18 @@
+# 公開から 3 日たっていない版を入れない（単位は分）。公開の直後に見つかる、悪意のある版を避ける。
+minimumReleaseAge: 4320
+# 共通のルール（check-presets）は、公開の前にレビューと CI を通っているので待たない（.github/dependabot.yml と同じ）。
+# 別名（textlint-rule-preset-check-presets）ではなく、npm の本当の名前で書く。pnpm は本当の名前で見る。
+minimumReleaseAgeExclude:
+  - "@namu112358/check-presets"
+# pnpm は依存の導入時のスクリプトを既定で止める（ERR_PNPM_IGNORED_BUILDS）。要るものだけを許し、要らないものは拒否と明記する。
+allowBuilds:
+  # プリビルドの .node を同梱しているので、導入時のスクリプトは要らない。
+  "@swc/core": false
+  # lefthook の本体は環境ごとの依存で入る。導入時のスクリプトは要らない（Git フックは prepare の lefthook install が入れる）。
+  lefthook: false
+{%- if framework == 'next' %}
+# Next.js が任意の依存として連れてくる sharp（画像の最適化）を入れない。
+# sharp が含む libvips は LGPL-3.0 なので、使うときに見直す。配備先の Vercel は画像を自分で最適化する。
+ignoredOptionalDependencies:
+  - sharp
+{%- endif %}

@@ -1,0 +1,64 @@
+# ts-standard の copier の設定。製品リポジトリに配るファイルは template/ にある。
+# 配り方は 3 つに分かれる（README の「ファイルの仕分け」）。
+# - 中身ごと配る: copier update のたびに、雛形の変更が PR の差分として届く。
+# - 最初だけ配る: _skip_if_exists に並べる。作るときだけ置き、以後は製品側で育てる。
+# - 入口だけ置く: 中身は check-presets・reusable-workflows・lefthook-common.yml を参照する。入口のファイル自体は中身ごと配る。
+_min_copier_version: "9.4"
+_subdirectory: template
+_templates_suffix: .jinja
+_answers_file: .copier-answers.yml
+
+_skip_if_exists:
+  - README.md
+  - docs/agents/project.md
+  - .dependency-cruiser.mjs
+  - .mergify.yml
+  - .env.example
+  - vitest.config.mjs
+  - next.config.ts
+  - vercel.json
+  - supabase/config.toml
+  - src/**
+
+_exclude:
+  - "{% if framework != 'next' %}next.config.ts{% endif %}"
+  - "{% if framework != 'next' %}src/app{% endif %}"
+  - "{% if not use_vercel %}vercel.json{% endif %}"
+  - "{% if not use_supabase %}supabase{% endif %}"
+
+project_name:
+  type: str
+  help: リポジトリの名前（package.json の name）
+  default: "{{ _folder_name }}"
+  validator: >-
+    {% if not (project_name | regex_search('^[a-z0-9][a-z0-9._-]*$')) %}
+    小文字の英数字と . _ - だけで書く
+    {% endif %}
+
+description:
+  type: str
+  help: 何のためのリポジトリかを 1 文で
+  default: ""
+
+framework:
+  type: str
+  help: 画面の枠組み
+  choices:
+    なし（ライブラリ・Workers・CLI）: none
+    Next.js: next
+  default: next
+
+use_vercel:
+  type: bool
+  help: Vercel に配備するか
+  default: "{{ framework == 'next' }}"
+
+use_supabase:
+  type: bool
+  help: Supabase を使うか
+  default: false
+
+node_version:
+  type: str
+  help: Node.js の版（メジャー）
+  default: "24"

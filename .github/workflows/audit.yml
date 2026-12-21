@@ -1,0 +1,24 @@
+# 週に 1 回、製品リポジトリの雛形の版と、main のルールセットを確かめる。
+# ずれは、この実行の失敗と要約で知らせる。読むのに、製品リポジトリを読める トークンが要る。Azusa-denki の private なリポジトリも読めるもの（秘密の値 AUDIT_TOKEN）。
+name: audit
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 雛形の版とルールセットを確かめる
+        env:
+          GH_TOKEN: ${{ secrets.AUDIT_TOKEN }}
+        run: node scripts/audit.mjs Azusa-denki/keishin-app Azusa-denki/electrodraft-ai namu112358/factory-orchestrator

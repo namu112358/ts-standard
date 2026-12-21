@@ -1,0 +1,16 @@
+# Mergify の設定。PR を main に入れる門。
+# 前提: Mergify のダッシュボードで、このリポジトリの Merge Protections を有効にする（人の作業）。
+# 門: まとめのジョブ ci が成功した、draft でない main 向けの PR を、列に入れて squash でマージする。
+# 門を足すとき（レビューのチェック、危険度の分類など）は、ここに足す。この設定は ts-standard の更新では上書きされない。
+merge_protections_settings:
+  auto_merge_conditions:
+    - base = main
+    - -draft
+
+queue_rules:
+  - name: default
+    merge_method: squash
+    queue_conditions:
+      - base = main
+      - -draft
+      - check-success = ci
