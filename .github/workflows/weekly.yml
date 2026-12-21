@@ -1,0 +1,15 @@
+# 週に 1 回、このリポジトリ自身に共有のワークフローを流す。手でも流せる。
+# mutation は Vitest のテストが要るので、ここでは流さない。
+name: weekly
+
+on:
+  schedule:
+    - cron: "0 18 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fallow-similar-code:
+    uses: ./.github/workflows/fallow-similar-code.yml

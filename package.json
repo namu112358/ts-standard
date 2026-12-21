@@ -50,6 +50,7 @@
     "@playwright/test": "1.65.2",
     "@vitest/coverage-v8": "5.1.2",
     "fallow": "3.59.0",
+    "fallow-similar-code": "3.59.0",
     "knip": "6.56.2",
     "markdownlint-cli2": "0.24.2",
     "oxfmt": "0.83.0",
