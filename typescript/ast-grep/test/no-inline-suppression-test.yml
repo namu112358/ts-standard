@@ -13,3 +13,4 @@ invalid:
   - "/* c8 ignore next */"
   - "// NOSONAR"
   - "// fallow-ignore-next-line"
+  - "// type-coverage:ignore-next-line"
