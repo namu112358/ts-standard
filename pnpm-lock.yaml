@@ -199,8 +199,8 @@ importers:
         specifier: 0.51.4
         version: 0.51.4
       '@playwright/test':
-        specifier: 1.65.2
-        version: 1.65.2
+        specifier: 1.66.1
+        version: 1.66.1
       '@vitest/coverage-v8':
         specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
@@ -214,23 +214,23 @@ importers:
         specifier: 6.56.2
         version: 6.56.2
       markdownlint-cli2:
-        specifier: 0.24.2
-        version: 0.24.2(supports-color@7.2.0)
+        specifier: 0.25.0
+        version: 0.25.0(supports-color@7.2.0)
       oxfmt:
         specifier: 0.83.0
         version: 0.83.0
       oxlint:
         specifier: 1.98.0
-        version: 1.98.0(oxlint-tsgolint@7.0.2009)
+        version: 1.98.0(oxlint-tsgolint@7.1.2000)
       oxlint-tsgolint:
-        specifier: 7.0.2009
-        version: 7.0.2009
+        specifier: 7.1.2000
+        version: 7.1.2000
       publint:
         specifier: 0.3.25
         version: 0.3.25
       react-doctor:
         specifier: 0.9.23
-        version: 0.9.23(@opentelemetry/core@2.12.2(@opentelemetry/api@1.9.1))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(oxlint-tsgolint@7.0.2009)(react@19.3.1)(supports-color@7.2.0)
+        version: 0.9.23(@opentelemetry/core@2.12.2(@opentelemetry/api@1.9.1))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(oxlint-tsgolint@7.1.2000)(react@19.3.1)(supports-color@7.2.0)
       squawk-cli:
         specifier: 2.75.0
         version: 2.75.0
@@ -242,7 +242,7 @@ importers:
         version: 16.1.4(supports-color@7.2.0)
       textlint-rule-preset-check-presets:
         specifier: npm:@namu112358/check-presets@1.4.0
-        version: '@namu112358/check-presets@1.4.0(@playwright/test@1.65.2)(dependency-cruiser@18.9.1)(jscpd@5.4.4)(oxlint-tsgolint@7.0.2009)(oxlint@1.98.0(oxlint-tsgolint@7.0.2009))(supports-color@7.2.0)(textlint@16.1.4(supports-color@7.2.0))(vitest@5.1.2)'
+        version: '@namu112358/check-presets@1.4.0(@playwright/test@1.66.1)(dependency-cruiser@18.9.1)(jscpd@5.4.4)(oxlint-tsgolint@7.1.2000)(oxlint@1.98.0(oxlint-tsgolint@7.1.2000))(supports-color@7.2.0)(textlint@16.1.4(supports-color@7.2.0))(vitest@5.1.2)'
       type-coverage:
         specifier: 2.31.3
         version: 2.31.3(typescript@7.1.2)
@@ -1169,33 +1169,33 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@oxlint-tsgolint/darwin-arm64@7.0.2009':
-    resolution: {integrity: sha512-yPUFODKwEHNvSI54M6samyEAkjwe+Tt+MgPy5k6f2tojZ1YIEufwubkY7B8Ry2EJ3uOBGwO+lrHTfd3d3/LNeg==}
+  '@oxlint-tsgolint/darwin-arm64@7.1.2000':
+    resolution: {integrity: sha512-9HsBJhnfuM/om/Dv6Slh1YQI0zNQ5JWEMqyD3/FhhefyCJRgY6UM1mYy1yRU27nE14ZGtkEN3dA8aRSRjYcikw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@oxlint-tsgolint/darwin-x64@7.0.2009':
-    resolution: {integrity: sha512-D2LJsW2RaIcG3bi0qL3e1VMIx6xEM6xeYaoXBScOCdxsJNkaGTOMfGOgZcTlm8vk2HnsCU4DPS10MgV1PMhxAw==}
+  '@oxlint-tsgolint/darwin-x64@7.1.2000':
+    resolution: {integrity: sha512-58476Lr32QKcKsp1RfkpGaph+O0j71U6N4eyyzc+KaaZmIE5sXIoxbXvSPAACwzbGCiTop8BMWB0rLGUNruQZQ==}
     cpu: [x64]
     os: [darwin]
 
-  '@oxlint-tsgolint/linux-arm64@7.0.2009':
-    resolution: {integrity: sha512-8rKl7j0naU4pIU7+N5hk3S6TLqQLP46LLnNcj5x5P2eDEjL8CpBsWMmuEB/NdYKV3R8CQ/RZuO8dr8TXXvvLmg==}
+  '@oxlint-tsgolint/linux-arm64@7.1.2000':
+    resolution: {integrity: sha512-JD1BQfmd3ENjR941i+C++xlpESnqh8XbIG1xODNrFapvuoH7ve4RR0xd07S5msWEiVZ9Y+mFtpGqxDhxWlky5A==}
     cpu: [arm64]
     os: [linux]
 
-  '@oxlint-tsgolint/linux-x64@7.0.2009':
-    resolution: {integrity: sha512-VHD84yifxfJuaDq51SHWxqBfZ7h2JJ1HCvk8nKTOBtWmkFeBBLgh29gHdHrZVitR39FO07mdSatne6VUyCATfQ==}
+  '@oxlint-tsgolint/linux-x64@7.1.2000':
+    resolution: {integrity: sha512-9UkgNpSSmm4QxRWagynzpqqpsECyG7o2JzyR6185rXmaOZgDIRr4/TIM9s2K1mcmWut4YWJso/fnQibK1XHQKw==}
     cpu: [x64]
     os: [linux]
 
-  '@oxlint-tsgolint/win32-arm64@7.0.2009':
-    resolution: {integrity: sha512-2P7oJtofm6NJZ62TaEB89sexWDom0kpExL6ILBKN+F1Vwwrog1vrobeNQqCBwMSZw0kN0Uvfb711xUVidLqv0Q==}
+  '@oxlint-tsgolint/win32-arm64@7.1.2000':
+    resolution: {integrity: sha512-H/lFX0I2LQCD1iZpiaInQb6PYwKa/Lk3S5BooIsKXPoSPXKMrFR1C5skVmkuuM9IHRTpQQoFuYFaUzhW2a/2RQ==}
     cpu: [arm64]
     os: [win32]
 
-  '@oxlint-tsgolint/win32-x64@7.0.2009':
-    resolution: {integrity: sha512-DoJefH72ocXA2URCd07or65X0bR0UV1nTaJd6zFL6g3rHW3t4Ob/hsvRFRAPT4N/ufrfGXkcXxOEWUTsh6U5yg==}
+  '@oxlint-tsgolint/win32-x64@7.1.2000':
+    resolution: {integrity: sha512-r2LT/VkIZfahOqWRxQUg1/Lfx0qtGDE4Ea05GaXSIcNuBOBgTVNeRd7c1agiUOLE5ej3sVMdL6jbbaIu503CLw==}
     cpu: [x64]
     os: [win32]
 
@@ -1443,8 +1443,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@playwright/test@1.65.2':
-    resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
+  '@playwright/test@1.66.1':
+    resolution: {integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -2918,8 +2918,8 @@ packages:
     resolution: {integrity: sha512-QsPdBRWuIiRWy9ig+QjZEKaDTc89F1q8fvfiT2ZKPEm0iZbIxsL3zeivFQY0qyGNIartbFz2UEm8RGgMU5mVBQ==}
     hasBin: true
 
-  js-yaml@5.5.0:
-    resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
+  js-yaml@5.5.1:
+    resolution: {integrity: sha512-yGfcrUmqLe9gF2XWYmoS05HHltnn8w+OW/F7EYBUXXTnqTRjOcliEcSQ/K4joI5ioKhwkAemxHAnxMNuwT5JLg==}
     hasBin: true
 
   js-yaml@5.6.0:
@@ -3145,8 +3145,8 @@ packages:
     peerDependencies:
       markdownlint-cli2: '>=0.0.4'
 
-  markdownlint-cli2@0.24.2:
-    resolution: {integrity: sha512-bgxzhJkgR7t2puRgePHZYVqKzC90etPzxOC+9ZNATjAVJB2zs7EAolfF1inVsrkgYN+ykVIHIxk0WypG2VVLZA==}
+  markdownlint-cli2@0.25.0:
+    resolution: {integrity: sha512-+Gka+mNxfqZGTimFEfV+dhMUMwVS8yiDJvA7AvKuwt9Y1CIpKSlhb16Kh2JjnZ7LHuddgf0bqv5m9Af3knahRA==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -3454,8 +3454,8 @@ packages:
     resolution: {integrity: sha512-AWC9/Jiki6s7e8b8xqTs0T/Hph8ISEDmoMUDwPkEzTrE0996ZWjwg7Ifaz5vPJQnefnOI9SDQQ/EvwvaZt4Tvg==}
     engines: {node: ^20.19.0 || >=22.13.0}
 
-  oxlint-tsgolint@7.0.2009:
-    resolution: {integrity: sha512-KlIxq6cR8+O71Q9iUyFbkFat98FPfKwXMUIYXl91sdD2Cb4vBCDzviB9Yafk9OyUmYMGpqiDegn+aaGwHYCiog==}
+  oxlint-tsgolint@7.1.2000:
+    resolution: {integrity: sha512-68l34ESlIXFn0JtCinOxbQbGQLBUW26FNXMzyNFjNdpRdHcKGuWF9hbalDC5qaZyc9X1O4Uo3pIQj76GUJIHaA==}
     hasBin: true
 
   oxlint@1.81.0:
@@ -3553,8 +3553,13 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.65.2:
-    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.66.1:
+    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -4645,16 +4650,16 @@ snapshots:
       '@opentelemetry/api': 1.9.1
       zod: 4.6.7
 
-  '@namu112358/check-presets@1.4.0(@playwright/test@1.65.2)(dependency-cruiser@18.9.1)(jscpd@5.4.4)(oxlint-tsgolint@7.0.2009)(oxlint@1.98.0(oxlint-tsgolint@7.0.2009))(supports-color@7.2.0)(textlint@16.1.4(supports-color@7.2.0))(vitest@5.1.2)':
+  '@namu112358/check-presets@1.4.0(@playwright/test@1.66.1)(dependency-cruiser@18.9.1)(jscpd@5.4.4)(oxlint-tsgolint@7.1.2000)(oxlint@1.98.0(oxlint-tsgolint@7.1.2000))(supports-color@7.2.0)(textlint@16.1.4(supports-color@7.2.0))(vitest@5.1.2)':
     dependencies:
       textlint-rule-ja-space-between-half-and-full-width: 3.1.0
       textlint-rule-preset-ja-technical-writing: 12.1.0(supports-color@7.2.0)
     optionalDependencies:
-      '@playwright/test': 1.65.2
+      '@playwright/test': 1.66.1
       dependency-cruiser: 18.9.1
       jscpd: 5.4.4
-      oxlint: 1.98.0(oxlint-tsgolint@7.0.2009)
-      oxlint-tsgolint: 7.0.2009
+      oxlint: 1.98.0(oxlint-tsgolint@7.1.2000)
+      oxlint-tsgolint: 7.1.2000
       textlint: 16.1.4(supports-color@7.2.0)
       vitest: 5.1.2(@opentelemetry/api@1.9.1)(@vitest/coverage-v8@5.1.2)(vite@8.4.4(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
@@ -4960,22 +4965,22 @@ snapshots:
   '@oxfmt/binding-win32-x64-msvc@0.83.0':
     optional: true
 
-  '@oxlint-tsgolint/darwin-arm64@7.0.2009':
+  '@oxlint-tsgolint/darwin-arm64@7.1.2000':
     optional: true
 
-  '@oxlint-tsgolint/darwin-x64@7.0.2009':
+  '@oxlint-tsgolint/darwin-x64@7.1.2000':
     optional: true
 
-  '@oxlint-tsgolint/linux-arm64@7.0.2009':
+  '@oxlint-tsgolint/linux-arm64@7.1.2000':
     optional: true
 
-  '@oxlint-tsgolint/linux-x64@7.0.2009':
+  '@oxlint-tsgolint/linux-x64@7.1.2000':
     optional: true
 
-  '@oxlint-tsgolint/win32-arm64@7.0.2009':
+  '@oxlint-tsgolint/win32-arm64@7.1.2000':
     optional: true
 
-  '@oxlint-tsgolint/win32-x64@7.0.2009':
+  '@oxlint-tsgolint/win32-x64@7.1.2000':
     optional: true
 
   '@oxlint/binding-android-arm-eabi@1.81.0':
@@ -5092,9 +5097,9 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.98.0':
     optional: true
 
-  '@playwright/test@1.65.2':
+  '@playwright/test@1.66.1':
     dependencies:
-      playwright: 1.65.2
+      playwright: 1.66.1
 
   '@publint/pack@0.1.7':
     dependencies:
@@ -6586,7 +6591,7 @@ snapshots:
       argparse: 1.0.10
       esprima: 4.0.1
 
-  js-yaml@5.5.0:
+  js-yaml@5.5.1:
     dependencies:
       argparse: 3.0.4
 
@@ -6772,19 +6777,19 @@ snapshots:
     dependencies:
       repeat-string: 1.6.1
 
-  markdownlint-cli2-formatter-default@0.0.6(markdownlint-cli2@0.24.2(supports-color@7.2.0)):
+  markdownlint-cli2-formatter-default@0.0.6(markdownlint-cli2@0.25.0(supports-color@7.2.0)):
     dependencies:
-      markdownlint-cli2: 0.24.2(supports-color@7.2.0)
+      markdownlint-cli2: 0.25.0(supports-color@7.2.0)
 
-  markdownlint-cli2@0.24.2(supports-color@7.2.0):
+  markdownlint-cli2@0.25.0(supports-color@7.2.0):
     dependencies:
       globby: 16.2.4
-      js-yaml: 5.5.0
+      js-yaml: 5.5.1
       jsonc-parser: 3.3.1
       jsonpointer: 5.0.1
       markdown-it: 15.0.3
       markdownlint: 0.42.2(supports-color@7.2.0)
-      markdownlint-cli2-formatter-default: 0.0.6(markdownlint-cli2@0.24.2(supports-color@7.2.0))
+      markdownlint-cli2-formatter-default: 0.0.6(markdownlint-cli2@0.25.0(supports-color@7.2.0))
       micromatch: 4.0.8
       smol-toml: 1.9.1
     transitivePeerDependencies:
@@ -7332,16 +7337,16 @@ snapshots:
       lightningcss: 1.33.0
       oxc-parser: 0.148.0
 
-  oxlint-tsgolint@7.0.2009:
+  oxlint-tsgolint@7.1.2000:
     optionalDependencies:
-      '@oxlint-tsgolint/darwin-arm64': 7.0.2009
-      '@oxlint-tsgolint/darwin-x64': 7.0.2009
-      '@oxlint-tsgolint/linux-arm64': 7.0.2009
-      '@oxlint-tsgolint/linux-x64': 7.0.2009
-      '@oxlint-tsgolint/win32-arm64': 7.0.2009
-      '@oxlint-tsgolint/win32-x64': 7.0.2009
+      '@oxlint-tsgolint/darwin-arm64': 7.1.2000
+      '@oxlint-tsgolint/darwin-x64': 7.1.2000
+      '@oxlint-tsgolint/linux-arm64': 7.1.2000
+      '@oxlint-tsgolint/linux-x64': 7.1.2000
+      '@oxlint-tsgolint/win32-arm64': 7.1.2000
+      '@oxlint-tsgolint/win32-x64': 7.1.2000
 
-  oxlint@1.81.0(oxlint-tsgolint@7.0.2009):
+  oxlint@1.81.0(oxlint-tsgolint@7.1.2000):
     optionalDependencies:
       '@oxlint/binding-android-arm-eabi': 1.81.0
       '@oxlint/binding-android-arm64': 1.81.0
@@ -7362,9 +7367,9 @@ snapshots:
       '@oxlint/binding-win32-arm64-msvc': 1.81.0
       '@oxlint/binding-win32-ia32-msvc': 1.81.0
       '@oxlint/binding-win32-x64-msvc': 1.81.0
-      oxlint-tsgolint: 7.0.2009
+      oxlint-tsgolint: 7.1.2000
 
-  oxlint@1.98.0(oxlint-tsgolint@7.0.2009):
+  oxlint@1.98.0(oxlint-tsgolint@7.1.2000):
     optionalDependencies:
       '@oxlint/binding-android-arm-eabi': 1.98.0
       '@oxlint/binding-android-arm64': 1.98.0
@@ -7385,7 +7390,7 @@ snapshots:
       '@oxlint/binding-win32-arm64-msvc': 1.98.0
       '@oxlint/binding-win32-ia32-msvc': 1.98.0
       '@oxlint/binding-win32-x64-msvc': 1.98.0
-      oxlint-tsgolint: 7.0.2009
+      oxlint-tsgolint: 7.1.2000
 
   p-limit@3.1.0:
     dependencies:
@@ -7449,9 +7454,11 @@ snapshots:
 
   playwright-core@1.65.2: {}
 
-  playwright@1.65.2:
+  playwright-core@1.66.1: {}
+
+  playwright@1.66.1:
     dependencies:
-      playwright-core: 1.65.2
+      playwright-core: 1.66.1
 
   possible-typed-array-names@1.1.0: {}
 
@@ -7506,7 +7513,7 @@ snapshots:
 
   re2js@2.9.1: {}
 
-  react-doctor@0.9.23(@opentelemetry/core@2.12.2(@opentelemetry/api@1.9.1))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(oxlint-tsgolint@7.0.2009)(react@19.3.1)(supports-color@7.2.0):
+  react-doctor@0.9.23(@opentelemetry/core@2.12.2(@opentelemetry/api@1.9.1))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(oxlint-tsgolint@7.1.2000)(react@19.3.1)(supports-color@7.2.0):
     dependencies:
       '@astrojs/compiler': 4.0.0
       '@sentry/node': 10.78.2(@opentelemetry/core@2.12.2(@opentelemetry/api@1.9.1))(supports-color@7.2.0)
@@ -7520,7 +7527,7 @@ snapshots:
       magicast: 0.5.5
       oxc-parser: 0.148.0
       oxc-resolver: 11.25.0
-      oxlint: 1.81.0(oxlint-tsgolint@7.0.2009)
+      oxlint: 1.81.0(oxlint-tsgolint@7.1.2000)
       oxlint-plugin-react-doctor: 0.9.23
       playwright-core: 1.65.2
       prompts: 2.4.2
