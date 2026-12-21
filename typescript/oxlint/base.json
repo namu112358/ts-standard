@@ -19,6 +19,7 @@
       }
     ],
     "complexity": ["error", 10],
+    "max-params": ["error", 3],
     "import/no-cycle": "error",
     "import/no-dynamic-require": [
       "error",
@@ -120,6 +121,7 @@
         "max-lines": "off",
         "max-lines-per-function": "off",
         "complexity": "off",
+        "max-params": "off",
         "typescript/no-non-null-assertion": "off",
         "typescript/unbound-method": "off",
         "no-restricted-properties": [

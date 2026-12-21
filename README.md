@@ -50,6 +50,7 @@ npm に `@namu112358/ts-standard` の名前で出しています。
 | 関数の行数 | `max-lines-per-function`・Fallow の `maxUnitSize` | 50 | 50 | 200（S138） | ESLint |
 | 循環的複雑度 | `complexity`・Fallow の `maxCyclomatic` | 10 | 20 | 10（S1541） | SonarQube |
 | 入れ子の深さ | `max-depth` | 3 | 4 | 3（S134） | SonarQube |
+| 引数の数 | `max-params` | 3 | 3 | 7（S107） | ESLint |
 | 認知的複雑度 | Fallow の `maxCognitive` | 15 | なし | 15（S3776） | SonarQube |
 | 重複とみなす大きさ | jscpd の `minTokens`・`minLines` | 50・5 | なし | なし | jscpd の既定 |
 
@@ -182,7 +183,7 @@ tsc は、`any` の値を使っても止めません。type-coverage は、型�
 | 型を使うルール | 待っていない Promise、場合分けの漏れ | 型の検査だけでは見つからず、動かして初めて分かる誤りになる |
 | `no-explicit-any`・`no-non-null-assertion`・`ban-ts-comment` | 型の検査を黙らせる書き方 | 黙らせた所から、型で防げたはずの誤りが入る |
 | `strict-boolean-expressions` | `null` になりうる真偽・文字列・数と、`any` を条件に使う書き方 | 「無い」と `false`・空の文字列・0 を読み違える誤りを止める |
-| `max-lines`（300）・`max-lines-per-function`（50）・`complexity`（10） | 大きすぎるファイル・関数、入り組んだ分かれ道 | 読む人も AI も、1 度に追える大きさに保つ |
+| `max-lines`（300）・`max-lines-per-function`（50）・`complexity`（10）・`max-params`（3） | 大きすぎるファイル・関数、入り組んだ分かれ道、多すぎる引数 | 読む人も AI も、1 度に追える大きさに保つ |
 | `check-presets/no-comments` | コメント | コメントは、コードとずれても検査が通る。名前・型・関数の分け方で伝える |
 | `max-depth`（3）・`no-else-return`・`unicorn/no-lonely-if` | 深い入れ子、早く返せば要らない `else` | 入れ子が深いと、どの条件の中にいるかを追えなくなる |
 | `no-useless-catch` | 受けた例外をそのまま投げ直すだけの `catch` | 何もしない `try` は、読む所を増やすだけ |
