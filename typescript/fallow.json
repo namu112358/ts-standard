@@ -1,0 +1,4 @@
+{
+  "health": { "maxCyclomatic": 10, "maxCognitive": 15, "maxUnitSize": 50, "maxFileLines": 300 },
+  "audit": { "gate": "new-only" }
+}

@@ -22,14 +22,15 @@
     "./typescript/dependency-cruiser/base.mjs": "./typescript/dependency-cruiser/base.mjs",
     "./typescript/jscpd.json": "./typescript/jscpd.json",
     "./typescript/vitest/base.mjs": "./typescript/vitest/base.mjs",
-    "./typescript/playwright/base.mjs": "./typescript/playwright/base.mjs"
+    "./typescript/playwright/base.mjs": "./typescript/playwright/base.mjs",
+    "./typescript/fallow.json": "./typescript/fallow.json"
   },
   "publishConfig": {
     "access": "public",
     "provenance": true
   },
   "scripts": {
-    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs",
+    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && node typescript/fallow/test/run.mjs",
     "lint": "oxlint",
     "lint:docs": "textlint README.md",
     "lint:md": "markdownlint-cli2 README.md",
@@ -39,6 +40,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
+    "fallow": "3.59.0",
     "markdownlint-cli2": "0.24.2",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
@@ -50,6 +52,7 @@
   "peerDependencies": {
     "@playwright/test": ">=1.50",
     "dependency-cruiser": ">=18",
+    "fallow": ">=3",
     "jscpd": ">=5",
     "oxlint": ">=1.96.0",
     "oxlint-tsgolint": ">=7",
@@ -72,6 +75,9 @@
       "optional": true
     },
     "@playwright/test": {
+      "optional": true
+    },
+    "fallow": {
       "optional": true
     }
   },
