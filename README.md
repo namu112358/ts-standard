@@ -446,7 +446,11 @@ pnpm は、`@ast-grep/cli` の導入時のスクリプトを既定で止めま�
 
 道具は `pnpm add --save-dev --save-exact supabase` で入れます。
 
-Splinter は、Supabase の画面にある Security Advisor と Performance Advisor が使う検査です。RLS が無い表・方針（policy）が無い表・索引が無い外部キー、などを見つけます。
+Splinter は、Supabase の画面にある Security Advisor と Performance Advisor が使う検査です。次のような所を見つけます。
+
+- RLS を有効にしていない表
+- 方針（policy）を 1 つも持たない表
+- 索引を付けていない外部キー
 
 CLI 3 では `supabase issues` で流れます。`check-supabase-advisors` のコマンドが、決まった指定で流し、合否を決めます。
 
