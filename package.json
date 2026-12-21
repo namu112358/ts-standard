@@ -27,14 +27,15 @@
     "./typescript/vitest/base.mjs": "./typescript/vitest/base.mjs",
     "./typescript/playwright/base.mjs": "./typescript/playwright/base.mjs",
     "./typescript/knip/base.mjs": "./typescript/knip/base.mjs",
-    "./typescript/fallow.json": "./typescript/fallow.json"
+    "./typescript/fallow.json": "./typescript/fallow.json",
+    "./supabase/squawk/squawk.toml": "./supabase/squawk/squawk.toml"
   },
   "publishConfig": {
     "access": "public",
     "provenance": true
   },
   "scripts": {
-    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && node typescript/knip/test/run.mjs && node typescript/fallow/test/run.mjs && ast-grep test --skip-snapshot-tests",
+    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && node typescript/knip/test/run.mjs && node typescript/fallow/test/run.mjs && ast-grep test --skip-snapshot-tests && node supabase/squawk/test/run.mjs",
     "test:supabase": "node supabase/lint/test/run.mjs",
     "lint": "oxlint",
     "lint:docs": "textlint README.md",
@@ -53,6 +54,7 @@
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
+    "squawk-cli": "2.75.0",
     "supabase": "3.7.0",
     "textlint": "16.1.4",
     "textlint-rule-preset-check-presets": "npm:@namu112358/check-presets@1.4.0",
@@ -67,6 +69,7 @@
     "knip": ">=6",
     "oxlint": ">=1.96.0",
     "oxlint-tsgolint": ">=7",
+    "squawk-cli": ">=2",
     "supabase": ">=3",
     "vitest": ">=4"
   },
@@ -96,6 +99,9 @@
       "optional": true
     },
     "@ast-grep/cli": {
+      "optional": true
+    },
+    "squawk-cli": {
       "optional": true
     },
     "supabase": {
