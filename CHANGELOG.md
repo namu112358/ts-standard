@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.2.0](https://github.com/namu112358/ts-standard/compare/v1.1.0...v1.2.0) (2026-12-21)
+
+
+### 機能
+
+* Fallow の audit で、持ち込んだ warn と歯止めを弱める変更も落とす ([#20](https://github.com/namu112358/ts-standard/issues/20)) ([8bc3f58](https://github.com/namu112358/ts-standard/commit/8bc3f587b5e9f0efb09c35342ac1636d1950a9a6))
+* PR が持ち込んだ危うい書き方を止める Fallow の security の共有ワークフローを足す ([#21](https://github.com/namu112358/ts-standard/issues/21)) ([8d8cee2](https://github.com/namu112358/ts-standard/commit/8d8cee2c400142619ef85133b099653666704167))
+* React の書き方を React Doctor で検査する react/ の入口を足す ([#25](https://github.com/namu112358/ts-standard/issues/25)) ([bd96ff6](https://github.com/namu112358/ts-standard/commit/bd96ff6f0be3159cad6178ee830436c1670a3494))
+* テストが見逃す変更を週ごとに報告する Fallow の mutation の共有ワークフローを足す ([#23](https://github.com/namu112358/ts-standard/issues/23)) ([652bad4](https://github.com/namu112358/ts-standard/commit/652bad415165651fc8debd01c8314e93177e7963))
+* 意味の似た関数の組を週ごとに報告する Fallow の similar-code の共有ワークフローを足す ([#24](https://github.com/namu112358/ts-standard/issues/24)) ([acf23e4](https://github.com/namu112358/ts-standard/commit/acf23e48cabd4c95784d4ab829957818dafbb51c))
+
 ## [1.1.0](https://github.com/namu112358/ts-standard/compare/v1.0.1...v1.1.0) (2026-12-21)
 
 
