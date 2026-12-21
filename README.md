@@ -505,6 +505,7 @@ GitHub Actions の reusable workflow も、このリポジトリに置きます�
 | ワークフロー | 呼ぶ場面 | 落とすもの |
 | --- | --- | --- |
 | `fallow-security.yml` | PR ごと | PR が持ち込んだ、危うい書き方の候補 |
+| `fallow-mutation.yml` | 週に 1 回 | 落とさない。テストが見逃す変更を報告する |
 
 ### 危うい書き方の候補（Fallow の security）
 
@@ -526,6 +527,28 @@ jobs:
 
 - PR のときだけ流れます。ほかの契機では、ジョブを飛ばします。
 - Fallow を、開発の依存に入れておきます。Node の版のファイルが `.node-version` でなければ、`with: node-version-file:` で渡します。
+
+### テストが見逃す変更（Fallow の mutation）
+
+Fallow の `mutation` は、ソースに小さな変更（変異）を入れて、テストを流します。テストが通ったままの変異は、テストが見逃す変更です。
+
+- すべてのソースを見るので時間がかかります。PR ごとではなく、週に 1 回流します。
+- 生き残った変異があっても落としません。結果は、ジョブのまとめに出ます。
+- 共通の形式（mutation-testing-report-schema）の JSON を、成果物 `fallow-mutation-report` に残します。
+
+```yaml
+on:
+  schedule:
+    - cron: "0 18 * * 0"
+  workflow_dispatch:
+
+jobs:
+  fallow-mutation:
+    uses: namu112358/ts-standard/.github/workflows/fallow-mutation.yml@v1.2.0
+```
+
+- Fallow と Vitest を、開発の依存に入れておきます。
+- 新しい変異を流し始めるのは、既定で 40 分までです。変えるときは `with: time-budget:` で渡します。残りは次の回に回らず、結果で `pending` になります。
 
 ## 版
 
