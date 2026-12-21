@@ -213,6 +213,7 @@ Markdown は整形しません。文書の検査は、このパッケージで�
 | Squawk | 流し終えたマイグレーションは直せないので、新しいファイルだけを検査する |
 | Supabase Lint | 一覧を持てないので、違反を直してから入れる |
 | Splinter | 一覧を持てないので、違反を直してから入れる |
+| React Doctor | `check-react-doctor --json --json-out react-doctor-baseline.json` で一覧を作り、`--baseline react-doctor-baseline.json` で渡す |
 
 - 一覧のファイルは commit し、`CODEOWNERS` で持ち主の承認を要るようにします。
 - 一覧は減らす一方にします。Oxlint は、直した違反が一覧に残ると落ちます。`oxlint --prune-suppressions` で消します。
@@ -425,6 +426,7 @@ pnpm は、`@ast-grep/cli` の導入時のスクリプトを既定で止めま�
 | ディレクトリ | 使う場面 |
 | --- | --- |
 | `supabase/` | Supabase の DB を持つリポジトリ |
+| `react/` | React の画面を持つリポジトリ |
 
 ### マイグレーションの検査（Squawk）
 
@@ -497,6 +499,42 @@ CLI 3 では `supabase issues` で流れます。`check-supabase-advisors` の�
 
 - 起こした DB に対して動きます。先に `supabase start` で起こし、マイグレーションを流します。
 - ほかの指定は、そのまま `supabase issues` に渡ります。
+
+### React の書き方の検査（React Doctor）
+
+道具は `pnpm add --save-dev --save-exact react-doctor` で入れます。
+
+React Doctor は、React に特有の誤りと遅くなる書き方を見つけます。次のような所です。
+
+- 配列の添字を `key` に使う
+- `useEffect` で、ほかの状態から作れる値を持つ
+- ループの中で `await` を待つ
+
+設定は `react/doctor.config.mjs` にあります。使う側は、リポジトリの直下に `doctor.config.mjs` を置き、読み込みます。
+
+```js
+export { default } from "@namu112358/ts-standard/react/doctor.config.mjs";
+```
+
+| 設定 | 理由 |
+| --- | --- |
+| `blocking: "warning"` | 「閾値の決め方」のとおり、厳しいほうにする。既定は `error` だけで落とす |
+| `supplyChain.enabled: false` | 依存の一覧を外のサービス（Socket.dev）へ送るため。依存の検査は Dependabot と dependency-review に任せる |
+
+`check-react-doctor` のコマンドが、`--no-telemetry` と `--yes` を付けて流します。
+
+- `--no-telemetry` は、点数の API・共有の URL・障害の報告を止めます。設定のファイルでは止められません。
+- `--yes` は、問いを出さずに、すべてのプロジェクトを見ます。
+- ほかの指定は、そのまま `react-doctor` に渡ります。
+
+```json
+{
+  "lint:react": "check-react-doctor"
+}
+```
+
+- 移植した React と jsx-a11y のルールも含みます。Oxlint の `react.json` と同じ所を、2 回出すことがあります。
+- 設定のファイルを読めないと、React Doctor は既定の設定のまま流れます。出力の `Failed to load doctor.config` を見落とさないようにします。
 
 ## 共有のワークフロー
 
