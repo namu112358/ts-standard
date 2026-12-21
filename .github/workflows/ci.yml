@@ -68,6 +68,10 @@ jobs:
           DO_NOT_TRACK: "1"
         run: pnpm run test:supabase
 
+  # 共有のワークフローを、このリポジトリ自身の PR でも流して、動くことを確かめる
+  fallow-security:
+    uses: ./.github/workflows/fallow-security.yml
+
   pr-title:
     name: pr-title
     if: github.event_name == 'pull_request'
@@ -85,7 +89,7 @@ jobs:
     name: ci
     # needs が落ちてもこのジョブを動かし、skipped でなく失敗を返すため
     if: always()
-    needs: [check, supabase, pr-title]
+    needs: [check, supabase, fallow-security, pr-title]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
