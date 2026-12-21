@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/namu112358/ts-standard/compare/v1.0.0...v1.0.1) (2026-12-21)
+
+
+### バグの直し
+
+* 版を出したときに npm に出すジョブが飛ばされる不具合を直す ([#7](https://github.com/namu112358/ts-standard/issues/7)) ([db482ac](https://github.com/namu112358/ts-standard/commit/db482ace1d1a32470c745ef8fb0c905e38912f6f))
+
 ## 1.0.0 (2026-12-21)
 
 
