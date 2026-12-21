@@ -494,6 +494,35 @@ CLI 3 では `supabase issues` で流れます。`check-supabase-advisors` の�
 - 起こした DB に対して動きます。先に `supabase start` で起こし、マイグレーションを流します。
 - ほかの指定は、そのまま `supabase issues` に渡ります。
 
+## 共有のワークフロー
+
+GitHub Actions の reusable workflow も、このリポジトリに置きます。各リポジトリは、版のタグを付けて呼びます。版は、Dependabot の `github-actions` の更新が上げます。
+
+| ワークフロー | 呼ぶ場面 | 落とすもの |
+| --- | --- | --- |
+| `fallow-security.yml` | PR ごと | PR が持ち込んだ、危うい書き方の候補 |
+
+### 危うい書き方の候補（Fallow の security）
+
+Fallow の `security` は、XSS・SQL の注入・コマンドの注入などになりうる書き方の候補を見つけます。クライアントのコードへ秘密の環境変数が届く経路も見ます。候補であって、確かめた脆弱性ではありません。
+
+| 指定 | 理由 |
+| --- | --- |
+| `--gate new` | 変えた行に足した候補で落とす |
+| `--gate newly-reachable` | 前からあったが、入口から届くようになった候補で落とす。`new` だけでは見逃す |
+
+- 2 つの指定は同時に使えないので、続けて 2 回流します。
+- 今ある候補では落ちません。PR が持ち込んだものだけを止めます。
+
+```yaml
+jobs:
+  fallow-security:
+    uses: namu112358/ts-standard/.github/workflows/fallow-security.yml@v1.2.0
+```
+
+- PR のときだけ流れます。ほかの契機では、ジョブを飛ばします。
+- Fallow を、開発の依存に入れておきます。Node の版のファイルが `.node-version` でなければ、`with: node-version-file:` で渡します。
+
 ## 版
 
 版は `vX.Y.Z` の形です。PR の題は [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) の形（`<種類>: <日本語の文>`）で書きます。
