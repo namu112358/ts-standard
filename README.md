@@ -176,7 +176,7 @@ tsc は、`any` の値を使っても止めません。type-coverage は、型�
 | `correctness` のカテゴリ | 誤りであることがほぼ確かな書き方 | Oxlint の既定 |
 | 型を使うルール | 待っていない Promise、場合分けの漏れ | 型の検査だけでは見つからず、動かして初めて分かる誤りになる |
 | `no-explicit-any`・`no-non-null-assertion`・`ban-ts-comment` | 型の検査を黙らせる書き方 | 黙らせた所から、型で防げたはずの誤りが入る |
-| `strict-boolean-expressions` | 数を真偽として使う条件 | 0 を「無い」と読み違える誤りを止める |
+| `strict-boolean-expressions` | `null` になりうる真偽・文字列・数と、`any` を条件に使う書き方 | 「無い」と `false`・空の文字列・0 を読み違える誤りを止める |
 | `max-lines`（300）・`max-lines-per-function`（50）・`complexity`（10） | 大きすぎるファイル・関数、入り組んだ分かれ道 | 読む人も AI も、1 度に追える大きさに保つ |
 | `check-presets/no-comments` | コメント | コメントは、コードとずれても検査が通る。名前・型・関数の分け方で伝える |
 | `max-depth`（3）・`no-else-return`・`unicorn/no-lonely-if` | 深い入れ子、早く返せば要らない `else` | 入れ子が深いと、どの条件の中にいるかを追えなくなる |
@@ -187,6 +187,7 @@ tsc は、`any` の値を使っても止めません。type-coverage は、型�
 | `unicorn/no-abusive-eslint-disable` | ルールの名前の無い無効化のコメント | 何を外したのかが分からなくなる |
 | テストの中の `only`・`skip`・`fixme`・`todo` | 外したまま残ったテスト | 外したテストが守っていた誤りを見逃す |
 
+- `strict-boolean-expressions` の設定の値は、typescript-eslint の既定のままです。
 - 型を使うルールは、`no-floating-promises`・`no-misused-promises`・`switch-exhaustiveness-check` などです。全部の名前は `oxlint/base.json` にあります。
 - テストのファイルでは、大きさの上限と `no-non-null-assertion` を外しています。
 - 行数の上限は、空行とコメントの行も数えます。ESLint の既定の数え方で、数えない数え方より厳しいからです。
