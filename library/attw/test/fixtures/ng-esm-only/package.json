@@ -1,0 +1,16 @@
+{
+  "name": "fixture-ng-esm-only",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  }
+}

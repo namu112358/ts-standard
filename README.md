@@ -239,6 +239,7 @@ Markdown は整形しません。文書の検査は、このパッケージで�
 | Supabase Lint | 一覧を持てないので、違反を直してから入れる |
 | Splinter | 一覧を持てないので、違反を直してから入れる |
 | publint | 一覧を持てないので、指摘を直してから入れる |
+| arethetypeswrong | 一覧を持てないので、指摘を直してから入れる |
 | React Doctor | `check-react-doctor --json --json-out react-doctor-baseline.json` で一覧を作り、`--baseline react-doctor-baseline.json` で渡す |
 
 - 一覧のファイルは commit し、`CODEOWNERS` で持ち主の承認を要るようにします。
@@ -588,6 +589,28 @@ publint は、公開するパッケージの `package.json` と、実際に入�
 
 - 今のディレクトリのパッケージを検査します。
 - このリポジトリ自身も、`pnpm run check` で検査します。
+
+### 公開するパッケージの型の検査（arethetypeswrong）
+
+道具は `pnpm add --save-dev --save-exact @arethetypeswrong/cli` で入れます。
+
+arethetypeswrong（attw）は、型の宣言のファイルが、実際の JavaScript と同じように解決されるかを見ます。Node の解決の仕方（node10・node16 の CJS と ESM）とバンドラのそれぞれで照らします。
+
+`check-attw` のコマンドが、パッケージを詰めて（pack）から検査します。
+
+| 指定 | 理由 |
+| --- | --- |
+| `--profile strict` | 解決の仕方をすべて見る。選べる 3 つの profile のうち、いちばん厳しい |
+
+```json
+{
+  "lint:package": "check-publint && check-attw"
+}
+```
+
+- ESM だけのパッケージは、`require` から読めないので落ちます。CommonJS の利用者にも出すか、`require` の入口を持たせます。
+- 型を持たないパッケージは、検査するものが無いので通ります。このリポジトリ自身も、設定のファイルだけで型を持ちません。
+- ほかの指定は、そのまま `attw` に渡ります。
 
 ## 共有のワークフロー
 
