@@ -49,6 +49,7 @@ npm に `@namu112358/ts-standard` の名前で出しています。
 | jscpd の設定 | `jscpd.json` | コードの重複 |
 | Vitest の設定 | `vitest/base.mjs` | テストの動かし方 |
 | Playwright の設定 | `playwright/base.mjs` | 画面のテストの動かし方 |
+| Knip の設定 | `knip/base.mjs` | 使っていないファイル・export・依存 |
 
 ## 使い方
 
@@ -184,6 +185,7 @@ Markdown は整形しません。文書の検査は、このパッケージで�
 | Oxlint | `oxlint --suppress-all` で `oxlint-suppressions.json` を作る |
 | dependency-cruiser | `depcruise --config .dependency-cruiser.mjs -T baseline -f .dependency-cruiser-known-violations.json <対象>` で一覧を作る。`check-depcruise` は、この一覧があれば、載った違反を数えない |
 | tsc・jscpd | 一覧を持てないので、違反を直してから入れる |
+| Knip | 一覧を持てないので、違反を直してから入れる |
 
 - 一覧のファイルは commit し、`CODEOWNERS` で持ち主の承認を要るようにします。
 - 一覧は減らす一方にします。Oxlint は、直した違反が一覧に残ると落ちます。`oxlint --prune-suppressions` で消します。
@@ -291,6 +293,37 @@ export default defineConfig({
 ```
 
 Playwright には設定を混ぜる関数が無いので、広げて足します。テストの置き場・ブラウザ・起動するサーバーは、使う側で決めます。
+
+## 未使用（Knip）
+
+道具は `pnpm add --save-dev --save-exact knip` で入れます。
+
+使っていないファイル・export・依存を止めます。消す経路が無いと、コードは増え続けるからです。
+
+| 設定 | 理由 |
+| --- | --- |
+| `treatConfigHintsAsErrors: true` | 設定に残った要らない指定（もう無いファイルの除外など）も止める。設定が実態とずれたまま残らないようにする |
+
+`knip.config.js` は、次のように書きます。`package.json` の `type` が `module` のときの例です。
+
+```js
+import base from "@namu112358/ts-standard/typescript/knip/base.mjs";
+
+export default {
+  ...base,
+  ignoreDependencies: ["@swc/core"],
+};
+```
+
+- dependency-cruiser が使う `@swc/core` は、どこからも import されません。Knip が使われていないと言うので、使う側で `ignoreDependencies` に足します。
+- 設定のファイルの名前は `knip.config.js` か `knip.config.ts` にします。Knip は `knip.config.mjs` を設定のファイルと見なしません。
+- 入口（`entry`）は、Knip が `package.json` とフレームワークの設定から見つけます。見つからない入口だけを足します。
+
+```json
+{
+  "lint:unused": "knip"
+}
+```
 
 ## 版
 
