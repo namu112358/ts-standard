@@ -1,0 +1,2 @@
+# Supabase のマイグレーションは、流す仕組みが 1 ファイルずつ transaction で包む。
+assume_in_transaction = true

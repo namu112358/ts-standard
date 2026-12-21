@@ -210,6 +210,7 @@ Markdown は整形しません。文書の検査は、このパッケージで�
 | Knip | 一覧を持てないので、違反を直してから入れる |
 | Fallow | 一覧は要らない。`fallow audit --base` が、土台の commit との差だけを数える |
 | ast-grep | 一覧を持てないので、違反を直してから入れる |
+| Squawk | 流し終えたマイグレーションは直せないので、新しいファイルだけを検査する |
 
 - 一覧のファイルは commit し、`CODEOWNERS` で持ち主の承認を要るようにします。
 - 一覧は減らす一方にします。Oxlint は、直した違反が一覧に残ると落ちます。`oxlint --prune-suppressions` で消します。
@@ -407,6 +408,41 @@ ruleDirs:
 リポジトリだけのルールは、`ruleDirs` に自分のディレクトリを足して書きます。
 
 pnpm は、`@ast-grep/cli` の導入時のスクリプトを既定で止めます。止めたままでも動きますが、起動のたびに警告が出ます。`pnpm-workspace.yaml` の `allowBuilds` で `"@ast-grep/cli": true` にします。
+
+## 条件で選ぶ道具
+
+使う仕組みで要る・要らないが分かれる道具は、`typescript/` とは別のディレクトリに置きます。使う側は、要るものだけをパスで読みます。
+
+- 読まなければ、何も効きません。
+- 道具は任意の依存なので、要るリポジトリだけが入れます。
+
+| ディレクトリ | 使う場面 |
+| --- | --- |
+| `supabase/` | Supabase の DB を持つリポジトリ |
+
+### マイグレーションの検査（Squawk）
+
+道具は `pnpm add --save-dev --save-exact squawk-cli` で入れます。
+
+マイグレーションの SQL を流す前に、本番の表を長く止める書き方を止めます。ロックを取る前に待ち時間の上限を決めていない、`concurrently` の無い索引の作成、などです。
+
+| 設定 | 理由 |
+| --- | --- |
+| ルールは既定のまま、1 つも外さない | 「閾値の決め方」のとおり、標準の厳しいほうにする |
+| `assume_in_transaction = true` | Supabase の CLI は、マイグレーションのファイルを transaction で包んで流す。包まれた中では使えない書き方（`create index concurrently` など）も止める |
+
+- Squawk の設定ファイルには、別の設定を読み込む仕組みがありません。`--config` で場所を渡します。
+- Postgres の版は、リポジトリの `supabase/config.toml` の `[db]` の `major_version` に合わせて、`--pg-version` で渡します。
+
+```json
+{
+  "lint:sql": "squawk --config node_modules/@namu112358/ts-standard/supabase/squawk/squawk.toml --pg-version 17 supabase/migrations/*.sql"
+}
+```
+
+- 流し終えたマイグレーションは、書き換えられません。今あるリポジトリでは、PR で足したファイルだけを渡します。
+- Supabase の CLI が transaction で包むことは、Supabase の文書にあります。
+  - [Partial migrations and schema inconsistencies from embedded transactions](https://supabase.com/kb/troubleshooting/partial-migrations-and-schema-inconsistencies-from-embedded-transactions)
 
 ## 版
 
