@@ -35,6 +35,25 @@ npm に `@namu112358/ts-standard` の名前で出しています。
 - 道具の既定のルールで足りるなら、自作しない。
 - 自作のルールと道具には、止める例と通す例のテストが付いている。
 
+### 閾値の決め方
+
+数で決める上限は、広く使われている道具の既定値から選びます。既定値が道具ごとに違うときは、厳しいほうを選びます。製品のコードに合わせて決めると、今のコードの癖がそのまま上限になるからです。
+
+| 閾値 | 設定 | 値 | ESLint の既定 | SonarQube の既定 | 選んだ根拠 |
+| --- | --- | --- | --- | --- | --- |
+| ファイルの行数 | `max-lines`・Fallow の `maxFileLines` | 300 | 300 | 1000（S104） | ESLint |
+| 関数の行数 | `max-lines-per-function`・Fallow の `maxUnitSize` | 50 | 50 | 200（S138） | ESLint |
+| 循環的複雑度 | `complexity`・Fallow の `maxCyclomatic` | 10 | 20 | 10（S1541） | SonarQube |
+| 入れ子の深さ | `max-depth` | 3 | 4 | 3（S134） | SonarQube |
+| 認知的複雑度 | Fallow の `maxCognitive` | 15 | なし | 15（S3776） | SonarQube |
+| 重複とみなす大きさ | jscpd の `minTokens`・`minLines` | 50・5 | なし | なし | jscpd の既定 |
+
+- SonarQube の値は、JavaScript と TypeScript のルールの既定値です。`eslint-plugin-sonarjs` 4.2.3 の設定の既定値で確かめました。
+- ESLint の値は、ESLint 10.17.0 のルールの既定値です。
+- Fallow の既定値（循環的複雑度 20・関数 60 行・ファイルの行数は無効）は、どちらよりも緩いので使いません。
+- 重複の数（jscpd の `threshold`）は 0 です。既定値ではありません。重複は 1 つでも共通の部品に切り出すという決まりで決めています。
+- 参考: [ESLint のルール](https://eslint.org/docs/latest/rules/)・[SonarQube の JavaScript のルール](https://rules.sonarsource.com/javascript/)
+
 ## 中身
 
 型（tsconfig）・Lint（Oxlint）・整形（Oxfmt）の 3 つを、それぞれ 1 つの道具に持たせます。
@@ -338,7 +357,7 @@ Fallow は、使われないコード・循環・複雑さ・重複をまとめ�
 
 | 設定 | 理由 |
 | --- | --- |
-| `health` の上限（複雑さ 10・関数 50 行・ファイル 300 行） | Oxlint の上限と同じ数にする。道具ごとに上限が違うと、片方だけが落ちる |
+| `health` の上限 | Oxlint の上限と同じ数にする。道具ごとに上限が違うと、片方だけが落ちる。数は「閾値の決め方」の表のとおり |
 | `audit.gate: "new-only"` | 変更が持ち込んだ指摘だけで落とす |
 
 `.fallowrc.json`:
