@@ -8,13 +8,17 @@ TypeScript のリポジトリで使う、検査の道具の共有設定です。
 
 npm に `@namu112358/ts-standard` の名前で出しています。
 
+<!-- x-release-please-start-version -->
+
 ```json
 {
   "devDependencies": {
-    "@namu112358/ts-standard": "1.0.0"
+    "@namu112358/ts-standard": "1.3.0"
   }
 }
 ```
+
+<!-- x-release-please-end -->
 
 - 版は 1 つに決めて書きます。範囲（`^` など）は使いません。
 - 新しい版は、Dependabot の `npm` の更新が PR で出します。変わった中身は、GitHub の Release の説明にあります。
@@ -637,7 +641,7 @@ Fallow の `security` は、XSS・SQL の注入・コマンドの注入などに
 ```yaml
 jobs:
   fallow-security:
-    uses: namu112358/ts-standard/.github/workflows/fallow-security.yml@v1.2.0
+    uses: namu112358/ts-standard/.github/workflows/fallow-security.yml@v1.3.0 # x-release-please-version
 ```
 
 - PR のときだけ流れます。ほかの契機では、ジョブを飛ばします。
@@ -659,7 +663,7 @@ on:
 
 jobs:
   fallow-mutation:
-    uses: namu112358/ts-standard/.github/workflows/fallow-mutation.yml@v1.2.0
+    uses: namu112358/ts-standard/.github/workflows/fallow-mutation.yml@v1.3.0 # x-release-please-version
 ```
 
 - Fallow と Vitest を、開発の依存に入れておきます。
@@ -682,7 +686,7 @@ on:
 
 jobs:
   fallow-similar-code:
-    uses: namu112358/ts-standard/.github/workflows/fallow-similar-code.yml@v1.2.0
+    uses: namu112358/ts-standard/.github/workflows/fallow-similar-code.yml@v1.3.0 # x-release-please-version
 ```
 
 - Fallow と、同じ版の `fallow-similar-code` を、開発の依存に入れておきます。版がずれると動きません。Dependabot の更新は、2 つを同じ組にまとめます。
@@ -710,6 +714,8 @@ main へのマージのたびに、release-please が題の頭から次の版を
 - `pnpm run check`: ルールと道具のテストと、このリポジトリ自身への検査（Lint・整形・文書）。PR を出す前に通します。CI も同じものを流します。
 - `pnpm run format`: 整形。
 
-npm に出すのは `typescript/` だけです。このリポジトリの CI・文書の検査（textlint・markdownlint）・release-please の設定は、このリポジトリの中だけで使います。
+README に書いた版の例は、release-please が版の PR で書き換えます。書き換える場所は、`x-release-please-version` の印を付けた行と、`x-release-please-start-version` の印で囲んだ範囲です。
+
+npm に出すのは `typescript/`・`supabase/`・`react/`・`library/` です。テストのディレクトリは出しません。このリポジトリの CI・文書の検査（textlint・markdownlint）・release-please の設定は、このリポジトリの中だけで使います。
 
 ルールを足すときは、ルールのファイル・テストの例・この説明の表の 3 つを、同じ PR でそろえます。
