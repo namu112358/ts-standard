@@ -9,6 +9,7 @@
   },
   "bin": {
     "check-depcruise": "./typescript/dependency-cruiser/check.mjs",
+    "check-react-doctor": "./react/doctor/check.mjs",
     "check-supabase-advisors": "./supabase/advisors/check.mjs",
     "check-supabase-lint": "./supabase/lint/check.mjs"
   },
@@ -16,7 +17,9 @@
     "typescript/",
     "!typescript/**/test/",
     "supabase/",
-    "!supabase/**/test/"
+    "!supabase/**/test/",
+    "react/",
+    "!react/**/test/"
   ],
   "type": "module",
   "exports": {
@@ -29,14 +32,15 @@
     "./typescript/playwright/base.mjs": "./typescript/playwright/base.mjs",
     "./typescript/knip/base.mjs": "./typescript/knip/base.mjs",
     "./typescript/fallow.json": "./typescript/fallow.json",
-    "./supabase/squawk/squawk.toml": "./supabase/squawk/squawk.toml"
+    "./supabase/squawk/squawk.toml": "./supabase/squawk/squawk.toml",
+    "./react/doctor.config.mjs": "./react/doctor.config.mjs"
   },
   "publishConfig": {
     "access": "public",
     "provenance": true
   },
   "scripts": {
-    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && node typescript/knip/test/run.mjs && node typescript/fallow/test/run.mjs && node typescript/fallow/test/audit.mjs && ast-grep test --skip-snapshot-tests && node supabase/squawk/test/run.mjs",
+    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && node typescript/knip/test/run.mjs && node typescript/fallow/test/run.mjs && node typescript/fallow/test/audit.mjs && ast-grep test --skip-snapshot-tests && node supabase/squawk/test/run.mjs && node react/doctor/test/run.mjs",
     "test:supabase": "node supabase/lint/test/run.mjs && node supabase/advisors/test/run.mjs",
     "lint": "oxlint",
     "lint:docs": "textlint README.md",
@@ -55,6 +59,7 @@
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
+    "react-doctor": "0.9.23",
     "squawk-cli": "2.75.0",
     "supabase": "3.7.0",
     "textlint": "16.1.4",
@@ -70,6 +75,7 @@
     "knip": ">=6",
     "oxlint": ">=1.96.0",
     "oxlint-tsgolint": ">=7",
+    "react-doctor": ">=0.9.23",
     "squawk-cli": ">=2",
     "supabase": ">=3",
     "vitest": ">=4"
@@ -106,6 +112,9 @@
       "optional": true
     },
     "supabase": {
+      "optional": true
+    },
+    "react-doctor": {
       "optional": true
     }
   },
