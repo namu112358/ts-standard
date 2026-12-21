@@ -31,4 +31,25 @@ const blank = "ng-size-blank-lines.ts";
 const got = count(blank, "../../base.json", "(max-lines-per-function)");
 bad += expect(`${blank} 空行も数える max-lines-per-function`, got, 1);
 
+const standard = "ng-standard.ts";
+const run = spawnSync(
+  "npx",
+  ["oxlint", "--type-aware", "-c", "../../base.json", "--format", "unix", standard],
+  { cwd: dir, encoding: "utf8" },
+);
+const standardRules = [
+  "eslint(no-var)",
+  "eslint(prefer-const)",
+  "typescript(only-throw-error)",
+  "typescript(restrict-plus-operands)",
+  "typescript(require-await)",
+  "typescript(no-unsafe-assignment)",
+  "typescript(no-unsafe-member-access)",
+  "typescript(no-unsafe-return)",
+];
+for (const rule of standardRules) {
+  const found = run.stdout.split("\n").filter((line) => line.includes(rule)).length;
+  bad += expect(`${standard} ${rule}`, found, 1);
+}
+
 process.exit(bad ? 1 : 0);
