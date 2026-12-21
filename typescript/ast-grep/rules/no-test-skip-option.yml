@@ -1,0 +1,39 @@
+id: no-test-skip-option
+language: TypeScript
+severity: error
+message: テストを、オプション（skip・only・todo・retry）で外したり、流し直したりしない
+note: "Oxlint は test.skip のような名前の形だけを見て、オプションで渡す形を見ない。落ちるテストは直すか、要らなければ消す"
+rule:
+  kind: pair
+  has:
+    field: key
+    regex: "^(skip|only|todo|retry|retries|repeats)$"
+  inside:
+    kind: object
+    inside:
+      kind: arguments
+      inside:
+        kind: call_expression
+        has:
+          field: function
+          regex: '^(test|it|describe|suite)(\.|$)'
+---
+id: no-test-skip-option-tsx
+language: Tsx
+severity: error
+message: テストを、オプション（skip・only・todo・retry）で外したり、流し直したりしない
+note: "Oxlint は test.skip のような名前の形だけを見て、オプションで渡す形を見ない。落ちるテストは直すか、要らなければ消す"
+rule:
+  kind: pair
+  has:
+    field: key
+    regex: "^(skip|only|todo|retry|retries|repeats)$"
+  inside:
+    kind: object
+    inside:
+      kind: arguments
+      inside:
+        kind: call_expression
+        has:
+          field: function
+          regex: '^(test|it|describe|suite)(\.|$)'

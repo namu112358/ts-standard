@@ -1,0 +1,4 @@
+ruleDirs:
+  - typescript/ast-grep/rules
+testConfigs:
+  - testDir: typescript/ast-grep/test

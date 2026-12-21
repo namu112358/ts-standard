@@ -51,6 +51,7 @@ npm に `@namu112358/ts-standard` の名前で出しています。
 | Playwright の設定 | `playwright/base.mjs` | 画面のテストの動かし方 |
 | Knip の設定 | `knip/base.mjs` | 使っていないファイル・export・依存 |
 | Fallow の設定 | `fallow.json` | 変更が持ち込んだ負債（使われないコード・複雑さ・重複） |
+| ast-grep のルール | `ast-grep/rules/` | Oxlint が見ない書き方（その場の無効化・テストを外すオプション） |
 
 ## 使い方
 
@@ -188,6 +189,7 @@ Markdown は整形しません。文書の検査は、このパッケージで�
 | tsc・jscpd | 一覧を持てないので、違反を直してから入れる |
 | Knip | 一覧を持てないので、違反を直してから入れる |
 | Fallow | 一覧は要らない。`fallow audit --base` が、土台の commit との差だけを数える |
+| ast-grep | 一覧を持てないので、違反を直してから入れる |
 
 - 一覧のファイルは commit し、`CODEOWNERS` で持ち主の承認を要るようにします。
 - 一覧は減らす一方にします。Oxlint は、直した違反が一覧に残ると落ちます。`oxlint --prune-suppressions` で消します。
@@ -354,6 +356,36 @@ Fallow は、使われないコード・循環・複雑さ・重複をまとめ�
 
 - CI では、土台の commit を取れるように、checkout の `fetch-depth` を 0 にします。
 - 試験の網羅の結果（`coverage-final.json`）が無いと、CRAP（複雑さと網羅から出す危うさの値）は推定になります。網羅の結果は、`fallow audit --coverage coverage/coverage-final.json` で渡します。
+
+## 構文の検査（ast-grep）
+
+道具は `pnpm add --save-dev --save-exact @ast-grep/cli` で入れます。
+
+Oxlint のルールでは見られない書き方を、構文木で止めます。
+
+| ルール | 見るもの | 理由 |
+| --- | --- | --- |
+| `no-inline-suppression` | `oxlint-disable`・`@ts-ignore`・`NOSONAR`・`istanbul ignore` などの、その場の無効化 | 無効化した所から、検査で防げたはずの誤りが入る。Oxlint は自分の無効化のコメントを止めない。理由を書いた `@ts-expect-error` だけは通す |
+| `no-test-skip-option` | `test("…", { skip: true }, …)` のような、テストを外す・流し直すオプション | Oxlint のテストのルールは、`test.skip` のような名前の形しか見ない |
+
+どちらのルールも、`.ts` と `.tsx` を見ます。
+
+`sgconfig.yml`:
+
+```yaml
+ruleDirs:
+  - node_modules/@namu112358/ts-standard/typescript/ast-grep/rules
+```
+
+```json
+{
+  "lint:ast-grep": "ast-grep scan"
+}
+```
+
+リポジトリだけのルールは、`ruleDirs` に自分のディレクトリを足して書きます。
+
+pnpm は、`@ast-grep/cli` の導入時のスクリプトを既定で止めます。止めたままでも動きますが、起動のたびに警告が出ます。`pnpm-workspace.yaml` の `allowBuilds` で `"@ast-grep/cli": true` にします。
 
 ## 版
 
