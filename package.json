@@ -11,6 +11,7 @@
     "check-depcruise": "./typescript/dependency-cruiser/check.mjs",
     "check-publint": "./library/publint/check.mjs",
     "check-react-doctor": "./react/doctor/check.mjs",
+    "check-sherif": "./monorepo/sherif/check.mjs",
     "check-supabase-advisors": "./supabase/advisors/check.mjs",
     "check-supabase-lint": "./supabase/lint/check.mjs",
     "check-type-coverage": "./typescript/type-coverage/check.mjs"
@@ -23,7 +24,9 @@
     "react/",
     "!react/**/test/",
     "library/",
-    "!library/**/test/"
+    "!library/**/test/",
+    "monorepo/",
+    "!monorepo/**/test/"
   ],
   "type": "module",
   "exports": {
@@ -44,7 +47,7 @@
     "provenance": true
   },
   "scripts": {
-    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && node typescript/knip/test/run.mjs && node typescript/fallow/test/run.mjs && node typescript/fallow/test/audit.mjs && node typescript/type-coverage/test/run.mjs && ast-grep test --skip-snapshot-tests && node supabase/squawk/test/run.mjs && node react/doctor/test/run.mjs && node library/publint/test/run.mjs",
+    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && node typescript/knip/test/run.mjs && node typescript/fallow/test/run.mjs && node typescript/fallow/test/audit.mjs && node typescript/type-coverage/test/run.mjs && ast-grep test --skip-snapshot-tests && node supabase/squawk/test/run.mjs && node react/doctor/test/run.mjs && node library/publint/test/run.mjs && node monorepo/sherif/test/run.mjs",
     "test:supabase": "node supabase/lint/test/run.mjs && node supabase/advisors/test/run.mjs",
     "lint": "oxlint",
     "lint:docs": "textlint README.md",
@@ -67,6 +70,7 @@
     "oxlint-tsgolint": "7.0.2009",
     "publint": "0.3.25",
     "react-doctor": "0.9.23",
+    "sherif": "1.13.0",
     "squawk-cli": "2.75.0",
     "supabase": "3.7.0",
     "textlint": "16.1.4",
@@ -86,6 +90,7 @@
     "oxlint-tsgolint": ">=7",
     "publint": ">=0.3.25",
     "react-doctor": ">=0.9.23",
+    "sherif": ">=1.13.0",
     "squawk-cli": ">=2",
     "supabase": ">=3",
     "type-coverage": ">=2.31.3",
@@ -132,6 +137,9 @@
       "optional": true
     },
     "type-coverage": {
+      "optional": true
+    },
+    "sherif": {
       "optional": true
     }
   },

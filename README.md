@@ -239,6 +239,7 @@ Markdown は整形しません。文書の検査は、このパッケージで�
 | Supabase Lint | 一覧を持てないので、違反を直してから入れる |
 | Splinter | 一覧を持てないので、違反を直してから入れる |
 | publint | 一覧を持てないので、指摘を直してから入れる |
+| sherif | 一覧を持てないので、指摘を直してから入れる |
 | React Doctor | `check-react-doctor --json --json-out react-doctor-baseline.json` で一覧を作り、`--baseline react-doctor-baseline.json` で渡す |
 
 - 一覧のファイルは commit し、`CODEOWNERS` で持ち主の承認を要るようにします。
@@ -454,6 +455,7 @@ pnpm は、`@ast-grep/cli` の導入時のスクリプトを既定で止めま�
 | `supabase/` | Supabase の DB を持つリポジトリ |
 | `react/` | React の画面を持つリポジトリ |
 | `library/` | npm に公開するパッケージ |
+| `monorepo/` | pnpm のワークスペースで、複数のパッケージを持つリポジトリ |
 
 ### マイグレーションの検査（Squawk）
 
@@ -588,6 +590,31 @@ publint は、公開するパッケージの `package.json` と、実際に入�
 
 - 今のディレクトリのパッケージを検査します。
 - このリポジトリ自身も、`pnpm run check` で検査します。
+
+### ワークスペースの検査（sherif）
+
+道具は `pnpm add --save-dev --save-exact sherif` で入れます。
+
+sherif は、ワークスペースの `package.json` どうしの食い違いを見つけます。次のような所です。
+
+- 同じ依存を、パッケージごとに違う版で入れている
+- ルートの `package.json` に `private` や `packageManager` が無い
+- 非公開のルートが、`devDependencies` でない依存を持つ
+
+`check-sherif` のコマンドが、`--fail-on-warnings` を付けて流します。
+
+| 指定 | 理由 |
+| --- | --- |
+| `--fail-on-warnings` | 警告でも落とす。「閾値の決め方」のとおり、厳しいほうにする。既定は、誤りだけで落とす |
+
+```json
+{
+  "lint:workspace": "check-sherif"
+}
+```
+
+- `pnpm-workspace.yaml` の `packages` が要ります。パッケージが 1 つのリポジトリでは、ルートの依存がいつも警告になるので使いません。
+- ほかの指定は、そのまま `sherif` に渡ります。
 
 ## 共有のワークフロー
 
