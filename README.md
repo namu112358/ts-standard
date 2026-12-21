@@ -668,6 +668,7 @@ jobs:
 
 - Fallow と Vitest を、開発の依存に入れておきます。
 - 新しい変異を流し始めるのは、既定で 40 分までです。変えるときは `with: time-budget:` で渡します。残りは次の回に回らず、結果で `pending` になります。
+- pnpm のプロジェクトがリポジトリの直下に無いときは、`with: working-directory:` でディレクトリを渡します。
 
 ### 意味の似た関数の組（Fallow の similar-code）
 
