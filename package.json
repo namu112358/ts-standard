@@ -8,6 +8,7 @@
     "url": "git+https://github.com/namu112358/ts-standard.git"
   },
   "bin": {
+    "check-attw": "./library/attw/check.mjs",
     "check-depcruise": "./typescript/dependency-cruiser/check.mjs",
     "check-publint": "./library/publint/check.mjs",
     "check-react-doctor": "./react/doctor/check.mjs",
@@ -47,7 +48,7 @@
     "provenance": true
   },
   "scripts": {
-    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && node typescript/knip/test/run.mjs && node typescript/fallow/test/run.mjs && node typescript/fallow/test/audit.mjs && node typescript/type-coverage/test/run.mjs && ast-grep test --skip-snapshot-tests && node supabase/squawk/test/run.mjs && node react/doctor/test/run.mjs && node library/publint/test/run.mjs && node monorepo/sherif/test/run.mjs",
+    "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && node typescript/knip/test/run.mjs && node typescript/fallow/test/run.mjs && node typescript/fallow/test/audit.mjs && node typescript/type-coverage/test/run.mjs && ast-grep test --skip-snapshot-tests && node supabase/squawk/test/run.mjs && node react/doctor/test/run.mjs && node library/publint/test/run.mjs && node library/attw/test/run.mjs && node monorepo/sherif/test/run.mjs",
     "test:supabase": "node supabase/lint/test/run.mjs && node supabase/advisors/test/run.mjs",
     "lint": "oxlint",
     "lint:docs": "textlint README.md",
@@ -55,9 +56,10 @@
     "format": "oxfmt -c oxfmt.config.mjs",
     "format:check": "oxfmt -c oxfmt.config.mjs --check",
     "check": "pnpm test && pnpm run lint && pnpm run lint:package && pnpm run format:check && pnpm run lint:docs && pnpm run lint:md",
-    "lint:package": "node library/publint/check.mjs"
+    "lint:package": "node library/publint/check.mjs && node library/attw/check.mjs"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
     "@ast-grep/cli": "0.51.4",
     "@playwright/test": "1.65.2",
     "@vitest/coverage-v8": "5.1.2",
@@ -80,6 +82,7 @@
     "vitest": "5.1.2"
   },
   "peerDependencies": {
+    "@arethetypeswrong/cli": ">=0.18.6",
     "@ast-grep/cli": ">=0.40",
     "@playwright/test": ">=1.50",
     "dependency-cruiser": ">=18",
@@ -137,6 +140,9 @@
       "optional": true
     },
     "type-coverage": {
+      "optional": true
+    },
+    "@arethetypeswrong/cli": {
       "optional": true
     },
     "sherif": {

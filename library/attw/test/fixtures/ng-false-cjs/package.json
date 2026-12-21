@@ -1,0 +1,17 @@
+{
+  "name": "fixture-ng-false-cjs",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "index.mjs",
+    "index.cjs",
+    "index.d.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.cjs"
+    }
+  }
+}
