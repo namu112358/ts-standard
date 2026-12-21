@@ -1,6 +1,12 @@
 # ts-standard
 
-TypeScript の製品リポジトリに、開発の道具と設定を配る copier の雛形です。作ったあとも、雛形の新しい版を `copier update` の PR で受け取れます。[development-template](https://github.com/Azusa-denki/development-template) の後を継ぎます。
+TypeScript の製品リポジトリに、開発の道具と設定を配るリポジトリです。中身は 3 つあります。
+
+- copier の雛形（`template/`）。作ったあとも、雛形の新しい版を `copier update` の PR で受け取れます。
+- 検査と整形の共有の設定（`document/`・`typescript/`）。npm に `@namu112358/ts-standard` の名前で出します。
+- 製品の CI が呼ぶ共通のワークフロー（`.github/workflows/`）。
+
+[development-template](https://github.com/Azusa-denki/development-template)・[check-presets](https://github.com/namu112358/check-presets)・[reusable-workflows](https://github.com/Azusa-denki/reusable-workflows) の後を継ぎます。check-presets は凍結し、新しいルールはここに足します。3 つの中身は同じ版で出るので、組み合わせがずれません。
 
 ## 使い方
 
@@ -44,7 +50,7 @@ copier update
 
 | 仕分け | ファイル | 揃え方 |
 | --- | --- | --- |
-| 入口だけ置く | tsconfig.json、.oxlintrc.json、oxfmt.config.mjs、vitest.config.mjs、.textlintrc.json、.markdownlint-cli2.jsonc | 中身は [check-presets](https://github.com/namu112358/check-presets) にある。版は Dependabot が上げる |
+| 入口だけ置く | tsconfig.json、.oxlintrc.json、oxfmt.config.mjs、vitest.config.mjs、.textlintrc.json、.markdownlint-cli2.jsonc | 中身はこのリポジトリの npm パッケージ（`document/`・`typescript/`）にある。版は copier update が雛形と揃えて上げる |
 | 入口だけ置く | .github/workflows/ci.yml | 中身はこのリポジトリの共通のワークフローにある。雛形の commit の SHA で呼び、copier update が上げる |
 | 入口だけ置く | lefthook.yml | 中身はこのリポジトリの lefthook-common.yml にある |
 | 中身ごと配る | package.json、AGENTS.md、CLAUDE.md、.claude/settings.json、.github/ のテンプレートと dependabot.yml、.editorconfig、.gitignore、.node-version、pnpm-workspace.yaml、scripts/check-all.mjs、docs/github-writing.md | copier update の差分で届く |
@@ -52,6 +58,43 @@ copier update
 | 製品固有 | src/ の中身、supabase/migrations/、pnpm-lock.yaml | ここは関与しない |
 
 製品だけの説明と罠は docs/agents/project.md に書きます。AGENTS.md は中身ごと配るので、製品側で直すと更新のたびに衝突します。
+
+## 共有の設定
+
+| 向け先 | 中身 | 説明 |
+| --- | --- | --- |
+| 文書 | textlint のプリセット、markdownlint の設定 | [document/README.md](document/README.md) |
+| TypeScript | tsconfig の土台、Oxlint・Oxfmt・dependency-cruiser・jscpd・Vitest・Playwright の設定 | [typescript/README.md](typescript/README.md) |
+
+`catalog.json` に、向け先ごとの設定ファイルと役目を並べています。各向け先の README の表は、ここから `pnpm run catalog` で作ります。表を手で直さず、`catalog.json` を直します。
+
+雛形から作ったリポジトリは、別名で入れます。textlint は、名前が `textlint-rule-preset-` で始まるパッケージをプリセットとして読むためです。版は雛形の版と同じで、`copier update` が上げます。
+
+```json
+{
+  "devDependencies": {
+    "textlint-rule-preset-ts-standard": "npm:@namu112358/ts-standard@1.0.0"
+  }
+}
+```
+
+Oxlint の自作のルールの名前は、check-presets のときと同じ `check-presets/no-comments` のままにしています。今あるリポジトリが、違反の一覧（ベースライン）を書き換えずに移れるためです。
+
+### 考え方
+
+ルールは、あるべき形で決めます。今あるコードや文書に合わせて、緩めません。
+
+- 新しいリポジトリは、ルールをそのまま入れて、違反が 0 の状態で始めます。
+- 今あるリポジトリは、今ある違反を一覧（ベースライン）に載せて据え置き、新しい違反だけを止めます。今あるコードのせいで、PR がマージできなくなるのを避けるためです。
+  - 一覧は減らす一方にします。違反を直したら一覧からも消し、新しい違反を一覧に足しません。
+  - 一覧を持てない道具は、違反を直してから入れます。道具ごとの扱いは、[TypeScript 向けの説明](typescript/README.md#今あるコードに入れるとき)にあります。
+- リポジトリだけの決まりは、使う側の設定に足します。ここのルールを切ったり緩めたりする設定は、足しません。
+
+#### ルールを足す基準
+
+- 理由を 1 行で言える。
+- 道具の既定のルールで足りるなら、自作しない。
+- 自作のルールと道具には、止める例と通す例のテストが付いている。
 
 ## 共通のワークフロー
 
@@ -85,17 +128,21 @@ node scripts/audit.mjs Azusa-denki/keishin-app
 
 版は `vX.Y.Z` の形です。main へのマージのたびに、semantic-release が PR の題の頭から次の版を決め、タグと Release を作ります。copier は、最新のタグを雛形の版として使います。
 
+雛形・共有の設定・共通のワークフローは、同じ版で出ます。npm へは trusted publishing（GitHub Actions の OIDC）で出すので、npm のトークンは置きません。
+
 | 変更 | 題の頭 | 版 |
 | --- | --- | --- |
-| 製品側で手の作業が要る（質問を消す・ファイルを移す） | `feat!:`・`fix!:` | メジャー |
-| 配るファイルや質問を足す、道具の版を上げる | `feat:` | マイナー |
+| 製品側で手の作業が要る（質問を消す・ファイルを移す・入力を消す） | `feat!:`・`fix!:` | メジャー |
+| 配るファイル・質問・ルール・入力を足す、道具の版を上げる | `feat:` | マイナー |
 | それ以外の、配るファイルの直し | `fix:` | パッチ |
 | 製品に届かない変更（このリポジトリの CI・文書） | `docs:`・`ci:`・`chore:` など | 上がらない |
 
 ## このリポジトリを直すとき
 
 - `pnpm install`: 最初に 1 回。
-- `pnpm run check`: このリポジトリ自身の Lint・整形・文書の検査。
-- `pnpm test`: 雛形から 2 通りのリポジトリを作り、検査と、同じ版への `copier update` で差分が出ないことを確かめる。copier が要る。
+- `pnpm run check`: 共有の設定のテストと、このリポジトリ自身への検査（Lint・整形・文書）。このリポジトリ自身も、共有の設定をそのまま使います。
+- `pnpm run test:render`: 雛形から 2 通りのリポジトリを作り、検査と、同じ版への `copier update` で差分が出ないことを確かめる。共有の設定は、npm の版でなく作業中の中身を使う。copier が要る。
 
-template/package.json.jinja の道具の版は、Dependabot が上げません。check-presets や道具の版を上げるときは、手で直して `feat:` の PR にします。
+ルールを足すときは、ルールのファイル・テストの例・向け先の説明の表の 3 つを、同じ PR でそろえます。
+
+template/package.json.jinja の道具の版は、Dependabot が上げません。道具の版を上げるときは、手で直して `feat:` の PR にします。

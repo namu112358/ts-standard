@@ -11,7 +11,7 @@
     "typecheck": "{% if framework == 'next' %}next typegen && {% endif %}tsc --noEmit",
     "lint": "oxlint",
     "lint:arch": "check-depcruise src scripts",
-    "lint:dup": "jscpd --config node_modules/textlint-rule-preset-check-presets/typescript/jscpd.json src scripts",
+    "lint:dup": "jscpd --config node_modules/textlint-rule-preset-ts-standard/typescript/jscpd.json src scripts",
     "lint:docs": "textlint \"**/*.md\"",
     "lint:md": "markdownlint-cli2 \"**/*.md\"",
     "format": "oxfmt -c oxfmt.config.mjs",
@@ -42,7 +42,7 @@
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
     "textlint": "16.1.4",
-    "textlint-rule-preset-check-presets": "npm:@namu112358/check-presets@1.4.0",
+    "textlint-rule-preset-ts-standard": "npm:@namu112358/ts-standard@{{ _copier_answers._commit | regex_replace('^v', '') }}",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   },

@@ -2,3 +2,8 @@
 minimumReleaseAge: 4320
 minimumReleaseAgeExclude:
   - "@namu112358/check-presets"
+  - "@namu112358/ts-standard"
+# 間接の依存の版を上げる。古い版に脆弱性があるため。
+overrides:
+  micromark-extension-math>katex: 0.19.1
+  textlint>glob: 14.0.8

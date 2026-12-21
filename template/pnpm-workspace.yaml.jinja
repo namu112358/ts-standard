@@ -1,9 +1,9 @@
 # 公開から 3 日たっていない版を入れない（単位は分）。公開の直後に見つかる、悪意のある版を避ける。
 minimumReleaseAge: 4320
-# 共通のルール（check-presets）は、公開の前にレビューと CI を通っているので待たない（.github/dependabot.yml と同じ）。
-# 別名（textlint-rule-preset-check-presets）ではなく、npm の本当の名前で書く。pnpm は本当の名前で見る。
+# 共通のルール（ts-standard）は、公開の前にレビューと CI を通っているので待たない。
+# 別名（textlint-rule-preset-ts-standard）ではなく、npm の本当の名前で書く。pnpm は本当の名前で見る。
 minimumReleaseAgeExclude:
-  - "@namu112358/check-presets"
+  - "@namu112358/ts-standard"
 # pnpm は依存の導入時のスクリプトを既定で止める（ERR_PNPM_IGNORED_BUILDS）。要るものだけを許し、要らないものは拒否と明記する。
 allowBuilds:
   # プリビルドの .node を同梱しているので、導入時のスクリプトは要らない。

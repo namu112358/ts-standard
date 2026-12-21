@@ -1,7 +1,6 @@
 # 依存の更新の PR を、週に 1 回まとめて出す。
 # - GitHub Actions: 外のアクションを SHA で固定しているので、更新はここに任せる。
-# - npm: package.json と pnpm-lock.yaml。版のタグで参照する check-presets も、ここで上がる。
-#   Git の依存が上がるのは、参照がタグの形（#vX.Y.Z）で、pnpm が 11 以上のときだけ。commit の SHA の参照は上がらない。
+# - npm: package.json と pnpm-lock.yaml。共通の設定（ts-standard）は、雛形の版と揃えるため copier update で上げる。
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -25,8 +24,10 @@ updates:
     groups:
       npm:
         patterns: ["*"]
+    ignore:
+      - dependency-name: textlint-rule-preset-ts-standard
+      - dependency-name: "@namu112358/ts-standard"
     # 外の依存は、公開から 3 日（既定）待ってから上げる。
-    # check-presets は、公開の前にレビューと CI を通っているので待たない。
     cooldown:
       exclude:
-        - textlint-rule-preset-check-presets
+        - "@namu112358/*"

@@ -106,6 +106,8 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
+      # npm の trusted publishing と、来歴（provenance）の署名に使う
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -116,8 +118,9 @@ jobs:
         with:
           node-version-file: .node-version
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - name: 題から次の版を決め、Release とタグを作る
+      # 依存の導入時のスクリプトを流さない。このジョブは npm に出す権限（id-token）を持つため
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: 題から次の版を決め、npm に出し、Release とタグを作る
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: pnpm exec semantic-release

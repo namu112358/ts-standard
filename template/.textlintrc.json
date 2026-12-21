@@ -1,5 +1,5 @@
 {
   "rules": {
-    "preset-check-presets": true
+    "preset-ts-standard": true
   }
 }

@@ -1,4 +1,4 @@
-import base from "textlint-rule-preset-check-presets/typescript/oxfmt.json" with { type: "json" };
+import base from "textlint-rule-preset-ts-standard/typescript/oxfmt.json" with { type: "json" };
 
 export default {
   ...base,

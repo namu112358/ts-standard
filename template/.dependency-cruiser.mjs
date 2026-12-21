@@ -1,4 +1,4 @@
-import base from "textlint-rule-preset-check-presets/typescript/dependency-cruiser/base.mjs";
+import base from "textlint-rule-preset-ts-standard/typescript/dependency-cruiser/base.mjs";
 
 /** 依存の向きの決まり。共通の決まりに、このリポジトリだけの決まりを足す。アプリの層ができたら、層の間の向きをここに足す。 */
 export default {

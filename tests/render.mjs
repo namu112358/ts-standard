@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -15,6 +15,7 @@ const { values } = parseArgs({
 const root = join(import.meta.dirname, "..");
 const out = mkdtempSync(join(tmpdir(), "ts-standard-"));
 const env = { ...process.env, LEFTHOOK: "0" };
+const PACKAGE = "textlint-rule-preset-ts-standard";
 
 /** @param {string} command @param {string[]} args @param {string} cwd */
 function run(command, args, cwd) {
@@ -29,6 +30,17 @@ function run(command, args, cwd) {
 /** @param {string} cwd */
 function gitStatus(cwd) {
   return spawnSync("git", ["status", "--porcelain"], { cwd, encoding: "utf8" }).stdout.trim();
+}
+
+/**
+ * 作ったリポジトリの共有の設定を、npm に出した版でなく、このリポジトリの作業中の中身に向ける。
+ * @param {string} dir
+ */
+function usePackageUnderTest(dir) {
+  const file = join(dir, "package.json");
+  const pkg = JSON.parse(readFileSync(file, "utf8"));
+  pkg.devDependencies[PACKAGE] = `link:${root}`;
+  writeFileSync(file, `${JSON.stringify(pkg, undefined, 2)}\n`);
 }
 
 const data = [
@@ -52,6 +64,7 @@ run(
   root,
 );
 run("git", ["init", "--quiet", "--initial-branch", "main"], out);
+usePackageUnderTest(out);
 run("pnpm", ["install"], out);
 run("pnpm", ["run", "check"], out);
 

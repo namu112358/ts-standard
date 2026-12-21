@@ -2,7 +2,7 @@
 # 配り方は 3 つに分かれる（README の「ファイルの仕分け」）。
 # - 中身ごと配る: copier update のたびに、雛形の変更が PR の差分として届く。
 # - 最初だけ配る: _skip_if_exists に並べる。作るときだけ置き、以後は製品側で育てる。
-# - 入口だけ置く: 中身は check-presets・reusable-workflows・lefthook-common.yml を参照する。入口のファイル自体は中身ごと配る。
+# - 入口だけ置く: 中身は ts-standard の npm パッケージ・共通のワークフロー・lefthook-common.yml を参照する。入口のファイル自体は中身ごと配る。
 _min_copier_version: "9.4"
 _subdirectory: template
 _templates_suffix: .jinja

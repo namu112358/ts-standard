@@ -22,17 +22,17 @@
 - `pnpm test`: テストだけ。
 - `pnpm audit --audit-level=high`: 依存の脆弱性の検査。重大度が high 以上で止まる。CI では、共通のワークフローの dependency-review が、PR で増えた依存を見る。
 
-コードの重複は jscpd が見る。設定は check-presets の `typescript/jscpd.json` にある。
+コードの重複は jscpd が見る。設定は ts-standard の `typescript/jscpd.json` にある。
 
 重複は 1 つでも止まるので、共通の部品に切り出す。テストは対象外。
 
-依存の向きの決まりは `.dependency-cruiser.mjs` にある（dependency-cruiser）。共通の決まりは check-presets から読み込む。層を足したら、層の間の向きの決まりを同じ PR で足す。
+依存の向きの決まりは `.dependency-cruiser.mjs` にある（dependency-cruiser）。共通の決まりは ts-standard から読み込む。層を足したら、層の間の向きの決まりを同じ PR で足す。
 
 - 決まりを足すときは、理由を `comment` の欄に 1 行で書く。
 
 開発の決まりは、[開発規約](https://github.com/Azusa-denki/development-standard/blob/main/standard/README.md)に沿う。沿えない所は、理由と一緒に決定の記録に書く。
 
-検査のルールは [check-presets](https://github.com/namu112358/check-presets) のものを使う。ルールを切る設定と、無効化のコメントは足さない。出た場所を直す。
+検査のルールは [ts-standard](https://github.com/namu112358/ts-standard) のものを使う。ルールを切る設定と、無効化のコメントは足さない。出た場所を直す。
 
 ## 規約
 

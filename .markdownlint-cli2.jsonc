@@ -1,6 +1,4 @@
+// このリポジトリ自身の Markdown の形の検査。集めた設定（document/markdownlint.json）をそのまま使う。
 {
-  "config": {
-    "extends": "./node_modules/textlint-rule-preset-check-presets/document/markdownlint.json",
-  },
-  "ignores": ["node_modules"],
+  "config": { "extends": "./document/markdownlint.json" },
 }

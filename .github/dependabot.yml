@@ -1,30 +1,24 @@
-# 依存の更新の PR を、週に 1 回まとめて出す。
-# - GitHub Actions: 共通のワークフローとアクションを SHA で固定しているので、更新はここに任せる。
-# - npm: package.json と pnpm-lock.yaml。版のタグで参照する check-presets も、ここで上がる。
-#   Git の依存が上がるのは、参照がタグの形（#vX.Y.Z）で、pnpm が 11 以上のときだけ。commit の SHA の参照は上がらない。
+# アクションと npm の依存の更新の PR を、週に 1 回まとめて出す。
+# 版の更新は、公開から 3 日経った版だけにする。出てすぐに取り下げられる版や、乗っ取られて出た版を避けるため。
+# 3 日は Dependabot の既定と同じだが、既定が変わっても保つように書いておく。
+# security updates には cooldown が効かないので、脆弱性の直しはすぐに出る。
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
     groups:
       actions:
         patterns: ["*"]
-    # 外のアクションは、公開から 3 日（既定）待ってから上げる。
-    # 自分たちの組織の共通のワークフローは、公開の前にレビューと CI を通っているので待たない。
-    cooldown:
-      exclude:
-        - "azusa-denki/*"
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
     groups:
       npm:
         patterns: ["*"]
-    # 外の依存は、公開から 3 日（既定）待ってから上げる。
-    # check-presets は、公開の前にレビューと CI を通っているので待たない。
-    cooldown:
-      exclude:
-        - textlint-rule-preset-check-presets
