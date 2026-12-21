@@ -211,6 +211,7 @@ Markdown は整形しません。文書の検査は、このパッケージで�
 | Fallow | 一覧は要らない。`fallow audit --base` が、土台の commit との差だけを数える |
 | ast-grep | 一覧を持てないので、違反を直してから入れる |
 | Supabase Lint | 一覧を持てないので、違反を直してから入れる |
+| Splinter | 一覧を持てないので、違反を直してから入れる |
 
 - 一覧のファイルは commit し、`CODEOWNERS` で持ち主の承認を要るようにします。
 - 一覧は減らす一方にします。Oxlint は、直した違反が一覧に残ると落ちます。`oxlint --prune-suppressions` で消します。
@@ -440,6 +441,29 @@ pnpm は、`@ast-grep/cli` の導入時のスクリプトを既定で止めま�
 - 起こした DB に対して動きます。先に `supabase start` で起こします。
 - 自分のスキーマを足すときは、`--schema public,app` のように渡します。渡すと、`public` の既定は使いません。
 - ほかの指定は、そのまま `supabase db lint` に渡ります。
+
+### 権限と性能の検査（Splinter）
+
+道具は `pnpm add --save-dev --save-exact supabase` で入れます。
+
+Splinter は、Supabase の画面にある Security Advisor と Performance Advisor が使う検査です。RLS が無い表・方針（policy）が無い表・索引が無い外部キー、などを見つけます。
+
+CLI 3 では `supabase issues` で流れます。`check-supabase-advisors` のコマンドが、決まった指定で流し、合否を決めます。
+
+| 指定 | 理由 |
+| --- | --- |
+| いちばん軽い `info` から出して、どの重さでも落とす | 「閾値の決め方」のとおり、厳しいほうにする。CLI の既定は「落とさない」 |
+| `unused_index`（使われていない索引）だけは数えない | 手元で起こした DB は使われた記録が無く、どの索引も「使われていない」と出る。外部キーの索引を足すと、必ず落ちる |
+| `security` と `performance` の検査を終えられなかったら落とす | 検査が流れないまま通るのを防ぐ。`health` は、つないだ本番のプロジェクトでしか流れないので見ない |
+
+```json
+{
+  "lint:advisors": "check-supabase-advisors"
+}
+```
+
+- 起こした DB に対して動きます。先に `supabase start` で起こし、マイグレーションを流します。
+- ほかの指定は、そのまま `supabase issues` に渡ります。
 
 ## 版
 

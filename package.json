@@ -9,6 +9,7 @@
   },
   "bin": {
     "check-depcruise": "./typescript/dependency-cruiser/check.mjs",
+    "check-supabase-advisors": "./supabase/advisors/check.mjs",
     "check-supabase-lint": "./supabase/lint/check.mjs"
   },
   "files": [
@@ -35,7 +36,7 @@
   },
   "scripts": {
     "test": "node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && node typescript/knip/test/run.mjs && node typescript/fallow/test/run.mjs && ast-grep test --skip-snapshot-tests",
-    "test:supabase": "node supabase/lint/test/run.mjs",
+    "test:supabase": "node supabase/lint/test/run.mjs && node supabase/advisors/test/run.mjs",
     "lint": "oxlint",
     "lint:docs": "textlint README.md",
     "lint:md": "markdownlint-cli2 README.md",
