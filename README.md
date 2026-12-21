@@ -363,6 +363,10 @@ Fallow は、使われないコード・循環・複雑さ・重複をまとめ�
 | --- | --- |
 | `health` の上限 | Oxlint の上限と同じ数にする。道具ごとに上限が違うと、片方だけが落ちる。数は「閾値の決め方」の表のとおり |
 | `audit.gate: "new-only"` | 変更が持ち込んだ指摘だけで落とす |
+| `audit.failOnWarnings: true` | 持ち込んだ `warn` の指摘でも落とす。重複の持ち込み（`introduced-clone-group`）などは、既定では `warn` で、落ちない |
+| `audit.worsened: "error"` | 上限を超えていた関数を、さらに複雑にした変更も落とす。既定は `warn` で、落ちない |
+| `audit.failOnWeakening: true` | 歯止めを弱める変更で落とす。テストを外す・確かめを減らす、無効化のコメントを足す、Fallow の設定を緩める、など |
+| `minimumVersion: "3.59.0"` | 古い版の Fallow は、上の 3 つを知らない。版が足りないことを、はっきり知らせて止める |
 
 `.fallowrc.json`:
 

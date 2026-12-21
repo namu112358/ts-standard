@@ -1,4 +1,10 @@
 {
+  "minimumVersion": "3.59.0",
   "health": { "maxCyclomatic": 10, "maxCognitive": 15, "maxUnitSize": 50, "maxFileLines": 300 },
-  "audit": { "gate": "new-only" }
+  "audit": {
+    "gate": "new-only",
+    "worsened": "error",
+    "failOnWarnings": true,
+    "failOnWeakening": true
+  }
 }
