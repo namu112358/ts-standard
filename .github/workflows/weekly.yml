@@ -1,6 +1,6 @@
 # 週に 1 回、このリポジトリ自身に共有のワークフローを流す。手でも流せる。
 # 共有のワークフローを変えた PR でも流し、マージの前に動きを確かめる。
-# mutation は Vitest のテストが要るので、ここでは流さない。
+# mutation は Vitest のテストが要るので、小さなプロジェクト（.github/workflow-tests/mutation）に流す。
 name: weekly
 
 on:
@@ -10,6 +10,8 @@ on:
   pull_request:
     paths:
       - .github/workflows/fallow-similar-code.yml
+      - .github/workflows/fallow-mutation.yml
+      - .github/workflow-tests/mutation/**
       - .github/workflows/weekly.yml
 
 permissions:
@@ -18,3 +20,9 @@ permissions:
 jobs:
   fallow-similar-code:
     uses: ./.github/workflows/fallow-similar-code.yml
+
+  fallow-mutation:
+    uses: ./.github/workflows/fallow-mutation.yml
+    with:
+      working-directory: .github/workflow-tests/mutation
+      time-budget: 5m

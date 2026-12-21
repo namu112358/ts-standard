@@ -101,11 +101,11 @@
             "allowString": true,
             "allowNumber": true,
             "allowNullableObject": true,
-            "allowNullableBoolean": true,
-            "allowNullableString": true,
-            "allowNullableEnum": true,
+            "allowNullableBoolean": false,
+            "allowNullableString": false,
             "allowNullableNumber": false,
-            "allowAny": true
+            "allowNullableEnum": false,
+            "allowAny": false
           }
         ]
       }
