@@ -14,7 +14,10 @@ updates:
     cooldown:
       default-days: 3
   - package-ecosystem: npm
-    directory: /
+    # 2 つめは、共有のワークフロー fallow-mutation.yml を CI で流す小さなプロジェクト
+    directories:
+      - /
+      - /.github/workflow-tests/mutation
     schedule:
       interval: weekly
     groups:

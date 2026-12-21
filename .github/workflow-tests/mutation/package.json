@@ -1,0 +1,13 @@
+{
+  "name": "fallow-mutation-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "fallow": "3.59.0",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@12.23.0"
+}
